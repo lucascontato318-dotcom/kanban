@@ -17,7 +17,21 @@
   const device = deviceConnection(repo);
   const channel = supported && typeof BroadcastChannel!=='undefined' ? new BroadcastChannel('flow-device-sync') : null;
   let deviceId = '', storageError = false, connecting = false, persistenceRequested = false;
-  let revision=0;
+  let revision=0, retryTimer, failures=0;
+  class TemporaryFailure extends Error {}
+  function clearRetry() {
+    clearTimeout(retryTimer);
+    retryTimer=null;
+  }
+  function retry(message) {
+    clearRetry();
+    const delay=Math.min(60000,4000*2**Math.min(4,failures++));
+    status(message+' Nova tentativa em '+delay/1000+' s. Seus dados locais foram mantidos.','error');
+    retryTimer=setTimeout(()=>{
+      retryTimer=null;
+      refresh();
+    },delay);
+  }
 
   function status(message, type='idle') {
     info.textContent = message;
@@ -41,6 +55,7 @@
   async function stop(notifyTabs=true) {
     const oldId=deviceId, remove=!!oldId||storageError;
     revision++;
+    clearRetry(); failures=0;
     deviceId='';
     connecting=persistenceRequested=false;
     clearTimeout(debounce);
@@ -85,11 +100,27 @@
   async function request(path='', body) {
     const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
     if(body)headers['Content-Type']='application/json';
-    const response=await fetch(api+path,{
-      headers,method:body?'PUT':'GET',body:body?JSON.stringify(body):undefined,
-      credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(18000)
-    });
-    if(response.ok)return response.json();
+    const operation=body?'enviar os quadros':path?'ler os quadros':'verificar o acesso';
+    const controller=new AbortController();
+    const deadline=setTimeout(()=>controller.abort(),25000);
+    const payload=body?JSON.stringify(body):undefined;
+    let response;
+    try{
+      response=await fetch(api+path,{
+        headers,method:body?'PUT':'GET',body:payload,
+        credentials:'omit',redirect:'error',cache:'no-store',signal:controller.signal
+      });
+      if(response.ok)return await response.json();
+    }catch(error){
+      if(controller.signal.aborted)throw new TemporaryFailure('O GitHub demorou para '+operation+'.');
+      if(error instanceof SyntaxError)throw new TemporaryFailure('O GitHub não retornou uma resposta válida.');
+      if(navigator.onLine===false)throw new TemporaryFailure('Dispositivo sem conexão.');
+      throw new TemporaryFailure('Sem resposta de api.github.com ao tentar '+operation+'.');
+    }finally{
+      clearTimeout(deadline);
+    }
+    if(response.status===408||response.status>=500)
+      throw new TemporaryFailure('GitHub temporariamente indisponível ('+response.status+').');
     if(response.status===409||response.status===422){
       choice=false;
       throw Error('O GitHub recusou a atualização. Verifique a versão mais recente antes de continuar.');
@@ -98,9 +129,12 @@
       retryAfter=Math.max(Date.now()+60000,Number(response.headers.get('x-ratelimit-reset')||0)*1000);
       throw Error('Limite do GitHub atingido. Aguarde antes de tentar novamente.');
     }
-    if([401,403,404].includes(response.status)){
+    if(response.status===401){
       await stop();
-      throw Error('Confira o token, o repositório kanban-dados e a permissão de leitura e escrita em Contents.');
+      throw Error('O GitHub rejeitou o token. Confira se ele ainda está ativo e conecte novamente.');
+    }
+    if([403,404].includes(response.status)){
+      throw Error('Acesso indisponível ('+response.status+'). Confira se o token tem acesso a kanban-dados e a permissão Contents de leitura e escrita.');
     }
     throw Error('GitHub indisponível. A cópia local continua salva.');
   }
@@ -142,8 +176,12 @@
       status('Feche a edição e bloqueie o quadro protegido para receber a atualização.','wait');
       return;
     }
-    if(manual&&!confirm('Substituir os dados deste dispositivo pela versão do GitHub?'))return;
-    const next=structuredClone(remote.data);
+    if(manual&&!confirm('Usar a cópia já recebida do GitHub? Isso substitui os quadros deste navegador. Se quiser guardar a versão local, cancele e exporte um backup primeiro.')){
+      choose();
+      return;
+    }
+    // All remote data came from JSON. This also works on older mobile browsers.
+    const next=JSON.parse(JSON.stringify(remote.data));
     if(next.boards.some(b=>b.id===state.active))next.active=state.active;
     next.boards.filter(b=>!b.vault).forEach(ensureTrash);
     if(!privacy.write(next))throw Error('Não foi possível salvar a versão recebida.');
@@ -168,17 +206,28 @@
   }
   async function sync(action='check') {
     if(busy||!token||$('tabConflict').open)return;
-    if(Date.now()<retryAfter){status('Aguarde o limite de requisições do GitHub.','wait');return;}
+    const useReceived=action==='download'&&choice&&!!remote?.data;
+    if(!useReceived&&Date.now()<retryAfter){status('Aguarde o limite de requisições do GitHub.','wait');return;}
+    clearRetry();
     const started=revision;
     busy=true; paused=false;
     controls();
-    status('Verificando o repositório privado…','wait');
+    status(useReceived?'Aplicando a cópia recebida…':'Verificando o repositório privado…','wait');
     try{
       if(!await privacy.ready())throw Error('Há uma alteração pendente. Salve o quadro antes de continuar.');
+      // The user selected the exact version shown in the dialog. Use its SHA as
+      // the baseline. A later check can then receive a newer version safely.
+      if(useReceived){
+        local();
+        if(!remote?.data || started!==revision)return;
+        await download(true);
+        return;
+      }
       if(connecting||!base||action!=='check')await checkRepo();
       const previous=remote?.sha;
-      remote=await readRemote();
+      const result=await readRemote();
       if(started!==revision)return;
+      remote=result;
       if(connecting && persistenceRequested && !deviceId){
         try{
           deviceId=await device.remember(token);
@@ -190,7 +239,6 @@
       if(remote.data&&snapshot(remote.data)===here){await accept(remote.data,remote.sha);return;}
       if(action!=='check'&&choice&&previous===remote.sha){
         choose();
-        if(action==='download'&&remote.data)await download(true);
         if(action==='upload')await upload(true);
       }else if(!base||choice||!remote.data){
         choose();
@@ -200,10 +248,21 @@
         await download(false);
       }else choose();
     }catch(error){
-      paused=!(error instanceof TypeError || error.name==='TimeoutError');
+      if(useReceived){
+        choice=!!remote?.data;
+        status(error instanceof TypeError?'Não foi possível aplicar os quadros. Recarregue a página para atualizar o aplicativo.':error.message,'error');
+        return;
+      }
       choice=false;
-      status(error instanceof TypeError||error.name==='TimeoutError'?'Falha de rede. Confira a conexão e tente novamente.':error.message,'error');
+      if(error instanceof TemporaryFailure && started===revision && token){
+        // Retry a fresh read, never replay a stale or unconfirmed write.
+        retry(error.message);
+      }else{
+        paused=true;
+        status(error instanceof TypeError?'Erro ao processar os quadros. Exporte um backup antes de tentar de novo.':error.message,'error');
+      }
     }finally{
+      if(!retryTimer)failures=0;
       busy=false;
       controls();
     }
@@ -250,10 +309,11 @@
   window.addEventListener('flow-saved',schedule);
   window.addEventListener('online',()=>{if(token&&!choice)sync();});
   function refresh() {
-    if(!document.hidden&&token&&!paused&&!choice&&!document.querySelector('dialog[open]'))sync();
+    if(!document.hidden&&token&&!paused&&!choice&&!document.querySelector('dialog[open]:not(#syncDialog)'))sync();
   }
   document.addEventListener('visibilitychange',refresh);
-  setInterval(refresh,30000);
+  window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
+  setInterval(()=>{if(!retryTimer)refresh();},30000);
   async function reconnect(){
     if(!supported)return;
     busy=true;
