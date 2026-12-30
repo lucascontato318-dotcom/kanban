@@ -56,7 +56,10 @@ const privacy = (() => {
     try {
       if(localStorage.getItem(KEY)!==lastStored){conflict();return false;}
       const next=JSON.stringify(data);
-      if(next!==lastStored)localStorage.setItem(KEY,next);
+      if(next!==lastStored){
+        localStorage.setItem(KEY,next);
+        queueMicrotask(()=>window.dispatchEvent(new Event('flow-saved')));
+      }
       lastStored=next;
       $('saveStatus').innerHTML=icon('saved')+'Salvo neste navegador';
       return true;
@@ -303,5 +306,5 @@ const privacy = (() => {
       }
     });
   }
-  return {init,save,opened,setup,submit,showGate,navigate,discard,ready,allowTransfer};
+  return {init,save,opened,setup,submit,showGate,navigate,discard,ready,allowTransfer,write,canReceive:()=>!pending&&!failed&&!session};
 })();

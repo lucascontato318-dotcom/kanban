@@ -28,3 +28,16 @@ O conteúdo do quadro protegido é criptografado localmente. O nome continua vis
 | `assets/img/` | Paisagem do cabeçalho |
 
 Para testar localmente, abra `index.html` num navegador atualizado ou use um servidor estático local.
+
+## Sincronização opcional com o GitHub
+
+O botão **Sincronizar** funciona na página HTTPS publicada em `<usuário>.github.io`. Por padrão, o aplicativo continua local. Para usar um único espaço de trabalho em mais de um dispositivo, siga estes passos.
+
+1. Mantenha um repositório **privado** chamado `kanban-dados` na mesma conta que publica o site. Ele precisa de um `dados.json` na raiz da branch padrão. Para um repositório novo, use `{"format":"flow-v1","data":null}`. Não substitua um arquivo existente.
+2. No GitHub, crie um [token de acesso restrito](https://github.com/settings/personal-access-tokens/new) com expiração. Marque **Only select repositories**, selecione apenas `kanban-dados` e escolha **Contents → Read and write**. Nunca coloque o token no código, no backup ou em um commit.
+3. No dispositivo que já tem seus quadros, exporte um backup. Na versão publicada, importe esse backup antes do primeiro envio. Clique em **Sincronizar**, informe o token no campo próprio e confirme a versão correta.
+4. Em outro dispositivo, conecte e escolha **Usar versão do GitHub**. O token fica apenas na memória da aba e precisa ser informado novamente depois de recarregar.
+
+O aplicativo confere atualizações a cada 30 segundos enquanto a aba está visível e envia edições depois de uma breve pausa. Para receber uma versão remota, feche os editores e bloqueie qualquer quadro privado aberto. Se as duas cópias mudarem, faça um backup local antes de escolher qual manter. A escolha vale para o espaço inteiro.
+
+Mantenha o repositório de dados privado. O histórico guarda versões anteriores, com nomes e dados de quadros sem proteção legíveis para quem tem acesso. A sincronização aceita arquivos de até 1 MB. Sem conexão, continue editando localmente e confira a sincronização quando a rede voltar.
