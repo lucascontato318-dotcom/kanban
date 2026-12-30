@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f5f7">
 <meta name="description" content="Flow. Um espaço tranquilo para organizar ideias e acompanhar seus projetos.">
@@ -11,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/prioridades.css">
 <link rel="stylesheet" href="assets/css/interface.css">
 <link rel="stylesheet" href="assets/css/senha.css">
+<link rel="stylesheet" href="assets/css/sync.css">
 </head>
 <body class="intro">
 <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -53,6 +56,7 @@
 </svg></div>
   <div class="side-bottom">
     <button id="motionToggle" role="switch" aria-checked="true" title="Ativar ou pausar todas as animações"><span data-icon="sparkles"></span>Animações<span class="ios-switch" aria-hidden="true"></span></button>
+    <button id="syncButton"><span data-icon="saved"></span>Sincronizar<span id="syncBadge" aria-hidden="true"></span></button>
     <button id="exportBtn"><span data-icon="download"></span>Exportar backup</button>
     <button id="importBtn"><span data-icon="upload"></span>Importar backup</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -243,6 +247,33 @@
   <g class="dust-puff" fill="var(--dust)"><circle cx="175" cy="147" r="5"/><circle cx="181" cy="141" r="7"/><circle cx="190" cy="145" r="5"/><circle cx="199" cy="137" r="2.6"/><circle cx="183" cy="130" r="2"/></g>
   <g class="clean-spark" fill="#ffbd56"><path d="m189 94 2.8 9 8 3-8 3-2.8 9-3-9-8-3 8-3Z"/><path d="m206 72 2 6 5 2-5 2-2 6-2-6-6-2 6-2Z"/></g>
 </svg></template>
+<dialog id="syncDialog" class="modal" aria-labelledby="syncHeading">
+  <form id="syncForm" autocomplete="off">
+    <div class="modal-head"><h2 id="syncHeading">Sincronizar</h2><button type="button" class="icon" data-close="syncDialog" aria-label="Fechar"></button></div>
+    <p id="syncInfo" role="status">Seus quadros estão salvos neste navegador.</p>
+    <section id="syncSetup">
+      <p>Use um token exclusivo para o repositório privado <strong>kanban-dados</strong>. Nunca use a senha da conta neste campo.</p>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=Flow%20Kanban&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">Crie um token de acesso restrito</a> no GitHub.</li>
+        <li>Em <b>Only select repositories</b>, marque apenas <b>kanban-dados</b>. Em <b>Contents</b>, escolha <b>Read and write</b>.</li>
+      </ol>
+      <label class="motion-row"><span>Lembrar neste navegador<small>Use só em um dispositivo pessoal.</small></span><input type="checkbox" role="switch" id="rememberDevice" checked><span class="ios-switch" aria-hidden="true"></span></label>
+      <div class="field"><label for="syncToken">Token do GitHub</label><input type="password" id="syncToken" placeholder="Token de acesso restrito" autocomplete="off" spellcheck="false"></div>
+    </section>
+    <p id="syncDevice" hidden></p>
+    <section id="syncChoices" class="sync-options" hidden>
+      <p id="syncCount"></p>
+      <button id="syncDownload" class="primary" type="button">Usar versão do GitHub</button>
+      <button id="syncUpload" type="button">Enviar deste dispositivo</button>
+      <button id="syncBackup" type="button">Exportar backup local</button>
+    </section>
+    <p id="syncPolicy">O primeiro envio exige confirmação. Nomes e tarefas sem senha ficam legíveis no histórico privado. Os quadros protegidos mantêm a criptografia.</p>
+    <div class="modal-footer">
+      <button type="button" class="danger" id="syncStop" hidden>Desconectar</button>
+      <button type="submit" class="primary" id="syncNow">Conectar</button>
+    </div>
+  </form>
+</dialog>
 <script src="assets/js/motion.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/priority-icons.js"></script>
@@ -250,5 +281,7 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/workspace.js"></script>
 <script src="assets/js/prioridades.js"></script>
+<script src="assets/js/device.js"></script>
+<script src="assets/js/sync.js"></script>
 </body>
 </html>
