@@ -119,6 +119,7 @@
     }finally{
       clearTimeout(deadline);
     }
+    if(response.status===413)throw Error('Arquivo maior que 1 MB. Exporte um backup local.');
     if(response.status===408||response.status>=500)
       throw new TemporaryFailure('GitHub temporariamente indisponível ('+response.status+').');
     if(response.status===409||response.status===422){

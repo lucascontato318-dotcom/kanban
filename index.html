@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/css/interface.css">
 <link rel="stylesheet" href="assets/css/senha.css">
 <link rel="stylesheet" href="assets/css/sync.css">
+<link rel="stylesheet" href="assets/css/mobile.css?v=mobile-1">
 </head>
 <body class="intro">
 <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -135,7 +136,7 @@
     <div class="tools">
       <label class="search-wrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar tarefas" aria-label="Buscar tarefa" autocomplete="off"><kbd>/</kbd></label>
       <div class="filter-wrap">
-        <button id="filterToggle" aria-expanded="false" aria-controls="filterPane"><span data-icon="sliders"></span><span>Filtros</span><b id="filterCount" hidden></b></button>
+        <button id="filterToggle" aria-label="Filtros" aria-expanded="false" aria-controls="filterPane"><span data-icon="sliders"></span><span>Filtros</span><b id="filterCount" hidden></b></button>
         <section id="filterPane" class="hidden" aria-label="Filtros do quadro">
           <div class="filter-head"><strong>Filtros</strong><button id="dismissFilters" class="icon" aria-label="Fechar filtros"><span data-icon="close"></span></button></div>
           <label for="priorityFilter">Prioridade</label><select id="priorityFilter" aria-label="Prioridade"><option value="">Todas as prioridades</option><option value="urgente">Urgente</option><option value="alta">Alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select>
@@ -275,13 +276,14 @@
   </form>
 </dialog>
 <script src="assets/js/motion.js?v=20261230-1"></script>
-<script src="assets/js/ui.js?v=20261230-1"></script>
+<script src="assets/js/ui.js?v=mobile-1"></script>
 <script src="assets/js/priority-icons.js?v=20261230-1"></script>
 <script src="assets/js/senha.js?v=20261230-1"></script>
 <script src="assets/js/app.js?v=20261230-1"></script>
 <script src="assets/js/workspace.js?v=20261230-1"></script>
 <script src="assets/js/prioridades.js?v=20261230-1"></script>
 <script src="assets/js/device.js?v=20261230-1"></script>
-<script src="assets/js/sync.js?v=20261230-1"></script>
+<script src="assets/js/sync.js?v=mobile-1"></script>
+<script src="assets/js/mobile.js?v=mobile-1"></script>
 </body>
 </html>

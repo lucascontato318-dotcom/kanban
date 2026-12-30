@@ -2,6 +2,12 @@
 
 Organize projetos em colunas, acompanhe prazos e alterne entre quadro e lista. Cada quadro pode ter sua própria senha numérica. O aplicativo funciona em HTML, CSS e JavaScript sem compilação.
 
+## Usar no celular
+
+Toque no nome de uma etapa ou deslize o quadro para os lados. O botão **Nova tarefa** já abre o formulário na etapa visível.
+
+Para mover um cartão, segure-o até ele se levantar. Leve-o até a borda direita ou esquerda e mantenha o dedo ali para percorrer as colunas. Quando o nome da etapa desejada aparecer no cartão, solte. Você também pode abrir a tarefa e mudar o campo **Status** pelo formulário.
+
 ## Publicar no GitHub Pages
 
 Em **Settings → Pages**, selecione **Deploy from a branch**. Escolha a branch `main`, a pasta `/ (root)` e clique em **Save**. O arquivo de entrada é `index.html`.
