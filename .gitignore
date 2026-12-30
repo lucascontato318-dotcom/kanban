@@ -1,0 +1,14 @@
+# Dados privados
+*.json
+.env
+.env.*
+*.pem
+backup/
+backups/
+tests/results/
+
+# Arquivos locais
+*.log
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="description" content="Flow. Um espaço tranquilo para organizar ideias e acompanhar seus projetos.">
+<title>Flow — Seu espaço de foco</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230071e3'/%3E%3Cpath d='M12 16v13M20 11v18M28 20v9' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/prioridades.css">
+<link rel="stylesheet" href="assets/css/interface.css">
+<link rel="stylesheet" href="assets/css/senha.css">
+</head>
+<body class="intro">
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="shell">
+<aside class="side" id="sidebar" aria-label="Navegação principal">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Flow<button id="closeMenu" class="icon mobile-toggle" aria-label="Fechar menu"><span data-icon="close"></span></button></div>
+  <section><h2 class="section-label">Visão geral</h2>
+    <nav class="nav" aria-label="Visão geral">
+      <button id="allTasks"><span data-icon="grid"></span>Todas as tarefas<span id="totalSide" class="nav-count"></span></button>
+      <button id="todayTasks"><span data-icon="calendar"></span>Para hoje<span id="todayCount" class="nav-count"></span></button>
+      <button id="lateTasks"><span data-icon="clock"></span>Atrasadas<span id="lateCount" class="nav-count"></span></button>
+    </nav>
+  </section>
+  <section><h2 class="section-label">Meus quadros</h2><nav class="nav" id="projects" aria-label="Quadros"></nav><button id="addProject" class="sidebar-add"><span data-icon="plus"></span>Novo quadro</button></section>
+  <div class="sky-trip" aria-hidden="true">
+<svg viewBox="0 0 220 168" class="aerostat">
+  <defs>
+    <radialGradient id="sky-pool"><stop stop-color="var(--pool)" stop-opacity=".83"/><stop offset="1" stop-color="var(--pool)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cotton" x2=".1" y2="1"><stop stop-color="var(--cotton)"/><stop offset="1" stop-color="var(--shade)"/></linearGradient>
+    <linearGradient id="silk" x1=".15" y1="0" x2=".85" y2=".9"><stop stop-color="#73e1ff"/><stop offset=".48" stop-color="#3189ff"/><stop offset="1" stop-color="#3c4dc6"/></linearGradient>
+    <linearGradient id="porcelain" x1="0" y1=".2" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9fc6ff"/></linearGradient>
+    <linearGradient id="rope" x2="0" y2="1"><stop stop-color="#ffcc88"/><stop offset="1" stop-color="#ba6a39"/></linearGradient>
+  </defs>
+  <ellipse fill="url(#sky-pool)" cx="113" cy="89" rx="115" ry="78"/>
+  <g class="wind" fill="none" stroke="var(--breeze)" stroke-linecap="round" stroke-width="1.3"><path d="M18 112q17 9 40 2t54-23q34-23 49-18t9 13q-6 6-11 2-7-6 3-13l22-16" stroke-dasharray="3 6"/></g>
+  <g class="sky-cloud far"><path fill="url(#cotton)" d="M20 88a9 9 0 0 1 9-11 15 15 0 0 1 29-4q10-3 12 6 10 0 9 9z"/></g>
+  <g class="sky-cloud mid"><path fill="url(#cotton)" d="M142 112q-2-10 9-12 4-11 15-8 13-26 29 1 17-1 17 19z"/></g>
+  <g class="balloon">
+    <g stroke="#90633c" stroke-width="1.6" stroke-linecap="round"><path d="m100 95 4 17m15-17-4 17m-5-14v15"/></g>
+    <path fill="url(#rope)" d="M101 109h17l-2 11q-1 3-6 3t-7-3z"/><path d="M104 113h11m-10 4h10" stroke="#995221" stroke-width="1.4" opacity=".45"/>
+    <rect x="100" y="108" width="19" height="4" rx="2" fill="#eaa354"/>
+    <path fill="url(#silk)" d="M110 21c-22 0-38 14-38 35 0 17 15 29 27 43h22c12-14 27-26 27-43 0-21-16-35-38-35Z"/>
+    <path fill="url(#porcelain)" d="M109 21C94 22 84 38 84 56c0 14 12 30 20 43h4c-5-18-10-29-10-43 0-21 5-32 11-35Zm2 0c15 1 25 17 25 35 0 14-12 30-20 43h-4c5-18 10-29 10-43 0-21-5-32-11-35Z"/>
+    <path d="M78 46q7-15 21-19M94 37l-3 6" fill="none" stroke="#fff" stroke-opacity=".62" stroke-linecap="round" stroke-width="3.3"/>
+    <path d="M75 69q9 4 13-2 6 7 12 2 11 6 20 0 8 5 13-2 5 6 12 2-5 10-24 30H99Z" fill="#153384" opacity=".13"/>
+    <rect x="98" y="96" width="24" height="5" rx="2.5" fill="#354995"/>
+  </g>
+  <g class="sky-cloud near"><path fill="url(#cotton)" d="M25 134q-3-12 12-13 3-17 18-15 7-12 21-6 8 3 10 14 13-1 15 9 13-1 15 11z"/></g>
+  <g class="floating-stars" fill="var(--glint)"><path d="m44 43 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="m164 29 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path d="m134 118 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/></g>
+</svg></div>
+  <div class="side-bottom">
+    <button id="motionToggle" role="switch" aria-checked="true" title="Ativar ou pausar todas as animações"><span data-icon="sparkles"></span>Animações<span class="ios-switch" aria-hidden="true"></span></button>
+    <button id="exportBtn"><span data-icon="download"></span>Exportar backup</button>
+    <button id="importBtn"><span data-icon="upload"></span>Importar backup</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button id="themeBtn"></button>
+  </div>
+</aside>
+<main class="main">
+  <header class="top">
+    <div class="top-leading">
+      <button class="mobile-toggle icon" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
+      <button class="icon" id="foldSide" aria-controls="sidebar" aria-expanded="true" aria-label="Recolher menu" title="Recolher menu"><span data-icon="panel"></span></button>
+      <div class="crumb"><span>Meu espaço</span><span class="separator"><span data-icon="arrow"></span></span><strong id="crumb"></strong></div>
+    </div>
+    <div class="top-actions"><span class="save-state" id="saveStatus" role="status">Salvo neste navegador</span><span class="avatar" aria-label="Espaço pessoal">EU</span></div>
+  </header>
+  <section class="hero">
+    <div class="landscape" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" class="horizon" aria-hidden="true" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a4d3ff"/><stop offset=".58" stop-color="#ffe3ce"/><stop offset="1" stop-color="#fff9e0"/></linearGradient>
+ <linearGradient id="water" x2=".1" y2="1"><stop stop-color="#b9dbed"/><stop offset="1" stop-color="#679ece"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="#e4efff"/><stop offset=".23" stop-color="#e4efff" stop-opacity=".99"/><stop offset=".42" stop-color="#e4efff" stop-opacity=".68"/><stop offset=".65" stop-color="#e4efff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="ridge" x2=".15" y2="1"><stop stop-color="#4680bb"/><stop offset="1" stop-color="#89b4d8"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="#fff9e4" stop-opacity=".92"/><stop offset="1" stop-color="#ffdfb8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="beam"><stop stop-color="#ffd6aa" stop-opacity="0"/><stop offset=".5" stop-color="#fff2cd" stop-opacity=".95"/><stop offset="1" stop-color="#ffdab1" stop-opacity="0"/></linearGradient>
+<linearGradient id="shoot" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="twilight" x2="0" y2="1"><stop stop-color="#142452"/><stop offset=".35" stop-color="#4057a2"/><stop offset=".69" stop-color="#bd9dc7"/><stop offset="1" stop-color="#ffcba0"/></linearGradient>
+<linearGradient id="nightlake" x2="0" y2="1"><stop stop-color="#537bbb"/><stop offset=".4" stop-color="#35589d"/><stop offset="1" stop-color="#1d3368"/></linearGradient>
+<radialGradient id="moonlight"><stop stop-color="#c3eaff" stop-opacity=".9"/><stop offset=".42" stop-color="#b2dbff" stop-opacity=".42"/><stop offset="1" stop-color="#90b8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="luna" cx=".3" cy=".26" r=".8"><stop stop-color="white"/><stop offset="1" stop-color="#d5ecff"/></radialGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v180H0z"/><g class="night"><path fill="url(#twilight)" d="M0 0h1200v180H0z"/>
+<g class="constellation" fill="#f4faff"><circle cx="434" cy="20" r="0.39" opacity="0.62"/><circle cx="1074" cy="77" r="1.29" opacity="0.54"/><circle cx="1194" cy="20" r="1.24" opacity="0.57"/><circle cx="691" cy="77" r="0.55" opacity="0.86"/><circle cx="1167" cy="25" r="0.92" opacity="0.89"/><circle cx="848" cy="34" r="1.17" opacity="0.66"/><circle cx="511" cy="72" r="0.93" opacity="0.49"/><circle cx="970" cy="10" r="0.72" opacity="0.98"/><circle cx="1172" cy="53" r="0.61" opacity="0.75"/><circle cx="832" cy="20" r="1.08" opacity="0.68"/><circle cx="691" cy="34" r="0.83" opacity="0.48"/><circle cx="1019" cy="66" r="0.91" opacity="0.78"/><circle cx="643" cy="79" r="1.17" opacity="0.64"/><circle cx="1143" cy="76" r="0.95" opacity="0.81"/><circle cx="1189" cy="49" r="0.36" opacity="0.44"/><circle cx="485" cy="65" r="0.41" opacity="0.63"/><circle cx="786" cy="28" r="0.81" opacity="0.85"/><circle cx="891" cy="80" r="1.10" opacity="0.64"/><circle cx="793" cy="14" r="1.28" opacity="0.48"/><circle cx="1147" cy="76" r="0.61" opacity="0.64"/><circle cx="1182" cy="77" r="0.73" opacity="0.35"/><circle cx="1158" cy="32" r="1.15" opacity="0.56"/><circle cx="1096" cy="71" r="1.24" opacity="0.65"/><circle cx="561" cy="18" r="0.60" opacity="0.61"/><circle cx="648" cy="67" r="1.27" opacity="0.57"/><circle cx="946" cy="70" r="0.66" opacity="0.47"/><circle cx="747" cy="62" r="0.41" opacity="0.98"/><circle cx="770" cy="5" r="0.81" opacity="0.54"/><circle cx="902" cy="33" r="1.22" opacity="0.93"/><circle cx="572" cy="46" r="0.58" opacity="0.90"/><circle cx="1021" cy="57" r="1.11" opacity="0.35"/><circle cx="945" cy="4" r="1.13" opacity="0.56"/><circle cx="633" cy="48" r="0.97" opacity="0.93"/><circle cx="502" cy="8" r="0.37" opacity="0.70"/><circle cx="1185" cy="11" r="1.14" opacity="0.87"/><circle cx="652" cy="56" r="1.09" opacity="0.70"/><circle cx="690" cy="25" r="0.96" opacity="0.47"/><circle cx="695" cy="69" r="0.90" opacity="0.37"/><circle cx="846" cy="38" r="0.63" opacity="0.54"/><circle cx="593" cy="60" r="0.60" opacity="0.79"/><circle cx="815" cy="29" r="1.10" opacity="0.47"/><circle cx="861" cy="33" r="1.30" opacity="0.63"/><circle cx="819" cy="31" r="1.15" opacity="0.59"/><circle cx="747" cy="63" r="0.76" opacity="0.68"/><circle cx="427" cy="23" r="0.69" opacity="0.52"/><circle cx="669" cy="38" r="1.09" opacity="0.57"/><circle cx="625" cy="31" r="0.50" opacity="0.92"/><circle cx="800" cy="74" r="0.35" opacity="0.62"/><circle cx="1001" cy="54" r="1.29" opacity="0.71"/><circle cx="1023" cy="76" r="0.78" opacity="0.81"/><circle cx="467" cy="9" r="0.79" opacity="0.84"/><circle cx="561" cy="50" r="0.50" opacity="0.84"/><circle cx="964" cy="78" r="0.97" opacity="0.78"/><circle cx="593" cy="32" r="1.26" opacity="0.94"/><circle cx="751" cy="11" r="0.76" opacity="0.40"/><circle cx="1100" cy="23" r="1.10" opacity="0.57"/><circle cx="549" cy="44" r="0.65" opacity="0.88"/><circle cx="922" cy="19" r="0.97" opacity="0.71"/><circle cx="1045" cy="28" r="1.09" opacity="0.46"/><circle cx="782" cy="63" r="0.79" opacity="0.77"/><circle cx="468" cy="4" r="0.67" opacity="0.84"/><circle cx="1043" cy="58" r="0.86" opacity="0.98"/><circle cx="473" cy="42" r="0.68" opacity="0.65"/><circle cx="1057" cy="72" r="0.36" opacity="0.67"/><circle cx="858" cy="79" r="0.44" opacity="0.87"/><circle cx="785" cy="41" r="1.09" opacity="0.60"/></g>
+<g class="shooting"><path stroke="url(#shoot)" stroke-width="1.6" d="M710 45l68-22"/><circle cx="710" cy="45" r="1.4" fill="white"/></g></g>
+<g class="day"><g class="halo"><ellipse cx="846" cy="90" rx="262" ry="145" fill="url(#haze)"/></g>
+<circle cx="846" cy="77" r="40" fill="#fff9dd"/></g><g class="night"><circle class="halo" cx="846" cy="67" r="116" fill="url(#moonlight)"/><circle cx="846" cy="67" r="35" fill="url(#luna)"/><path d="M825 44q-18 26 7 43c12 7 27 5 39-3-15 22-50 17-58-7q-6-20 12-33Z" fill="#a7ccfa" opacity=".25"/><g fill="#b2d4fa" opacity=".45"><circle cx="857" cy="50" r="6"/><circle cx="864" cy="60" r="3"/><circle cx="839" cy="77" r="5"/></g></g>
+<g class="cloud-ribbon" fill="#fff7ef" opacity=".67"><path d="M395 55q56-5 88-5 14-8 47-5 16-10 42-4 22-2 40 5l96 4-129 3-121 4Z"/><path d="M891 43l48-4 23-4 24 2 36 4-10 2h-71l-80 3z"/><path d="M693 68l48-3 19 1 54 3-69 2z"/></g>
+<path fill="#acbfdd" d="M0 110 442 61 483 66 525 50 547 56 581 45 597 49 617 57 631 58 643 54 659 63 674 65 711 85 741 79 782 90 797 87 814 93 825 92 840 97 855 91 875 88 885 81 937 68 955 57 972 60 999 46 1013 39 1029 42 1064 26 1080 36 1135 8 1200 5V136H0Z"/>
+<path fill="#d7e2f2" d="M525 50 547 56 581 45 597 49 617 57 590 52 600 61 576 50 561 57 564 53 544 61ZM944 65l55-19 14-7 16 3 35-16-24 19-27 1-19 11 8-9-26 12-9-1z"/>
+<path fill="url(#ridge)" d="M0 80 350 46 441 64 487 70 514 66 536 71 558 72 598 85 611 83 654 95 671 94 713 102 741 101 776 110 787 112 830 115 870 111 904 101 933 98 965 85 981 87 1002 78 1023 74 1056 57 1068 56 1092 50 1102 53 1132 43 1165 37 1200 18V138H0Z"/>
+<path fill="#6092bf" d="M1030 85 1007 90 987 98 971 98 941 110 897 117 864 123h336V52l-42-4-52 26-14-1z"/>
+<path fill="#477cac" d="M0 44 294 45 435 72 484 92 536 99 562 98 596 109 621 108 650 116 726 126H0z"/>
+<path fill="url(#water)" d="M0 122h1200v58H0z"/><path class="night" fill="url(#nightlake)" d="M0 122h1200v58H0z"/>
+<path class="beam" fill="url(#beam)" d="M784 122h124l44 58H715z"/>
+<path class="ripples" fill="#dff1ff" opacity=".55" d="M514 127h267l-12 2H547zm157 9 120-1-33 3zm212-7 153 2-157 1zm-318 25 127-3 49 1-153 3zm283 8 135-2-120 4zm-162 12 104-3 26 2z"/>
+<path class="glints" fill="#fff8cd" opacity=".94" d="m819 124 58-1-13 2zm-37 4h75l-3 1h-43zm42 3h67l-21 2-50-1zm-20 6 83-1-33 2zm29 6 67-2-45 3zm-52 4 62-2 23 2zm3 12 93-2-59 3zm43 9 95-1-47 3zm-49 9 79-2-40 3z"/><g class="wave-lights" fill="#fffff2"><ellipse cx="786" cy="151" rx="4" ry=".9" style="--lag:-0.00s"/><ellipse cx="867" cy="165" rx="4" ry=".9" style="--lag:-0.51s"/><ellipse cx="897" cy="166" rx="5" ry=".9" style="--lag:-1.02s"/><ellipse cx="852" cy="158" rx="4" ry=".9" style="--lag:-1.53s"/><ellipse cx="863" cy="134" rx="1" ry=".9" style="--lag:-2.04s"/><ellipse cx="836" cy="162" rx="3" ry=".9" style="--lag:-2.55s"/><ellipse cx="811" cy="130" rx="3" ry=".9" style="--lag:-3.06s"/><ellipse cx="799" cy="155" rx="3" ry=".9" style="--lag:-3.57s"/><ellipse cx="800" cy="152" rx="1" ry=".9" style="--lag:-4.08s"/><ellipse cx="804" cy="156" rx="2" ry=".9" style="--lag:-4.59s"/><ellipse cx="846" cy="160" rx="4" ry=".9" style="--lag:-5.10s"/><ellipse cx="873" cy="164" rx="1" ry=".9" style="--lag:-5.61s"/><ellipse cx="862" cy="156" rx="3" ry=".9" style="--lag:-6.12s"/><ellipse cx="864" cy="176" rx="2" ry=".9" style="--lag:-6.63s"/><ellipse cx="857" cy="149" rx="4" ry=".9" style="--lag:-7.14s"/><ellipse cx="880" cy="149" rx="4" ry=".9" style="--lag:-7.65s"/><ellipse cx="909" cy="178" rx="2" ry=".9" style="--lag:-8.16s"/><ellipse cx="798" cy="150" rx="4" ry=".9" style="--lag:-8.67s"/></g>
+<path fill="#386991" d="M1200 67q-65 12-103 24l-41 17-16 1-37 13-59 5h256z"/>
+<path fill="#467da6" d="M346 99q55 0 140 14l67 7 49 9 59 2-23 3H360z"/>
+<g class="flock" fill="none" stroke="#395579" stroke-linecap="round" stroke-width="1.7"><path d="M712 38q7-1 11 4 3-7 10-8"/><path d="M748 25q4-1 8 3 3-5 8-5"/><path d="M773 46q4 0 7 3 2-4 7-5"/></g>
+<g class="cruise"><g transform="translate(914 144)"><path class="wake" d="M14 4l58 4-52-1M-13 5l-14 1 26 1" fill="#d5f5ff" opacity=".72"/><g class="bob"><path d="M-16 0h34l-6 5H-10z" fill="#24486b"/><path d="M0-33V0" stroke="#395373" stroke-width="1.4"/><path d="M-2-31-15-3H-2zm4 7L14-3H2z" fill="#fffef6"/><path d="M-11 7h26l-16 2zm2 5H9l-5 1z" fill="#577e9b" opacity=".7"/><path d="M0-33l-10 2L0-28z" fill="#ff754e"/><circle class="night" cx="0" cy="-33" r="1.6" fill="#fff4b7"/></g></g></g>
+<path fill="#29577a" d="m1200 68-41 9-42 35-56 14-46 6 45 2 35 2 105 7z"/>
+<path fill="#173d62" d="m1200 108-55 17-16 10-29 4-50 22-69 13-26 6h245z"/>
+<path fill="#29577a" d="M1060 130l-1 1 1 -2 1 2zM1060 131l-1 1 1 -2 1 2zM1060 131l-1 1 1 -2 1 2zM1060 132l-1 1 1 -2 1 2zM1060 128v7h2v-7zM1065 126l-1 3 1 -2 1 2zM1065 127l-1 3 1 -2 1 2zM1065 129l-1 3 1 -2 1 2zM1065 130l-1 3 1 -2 1 2zM1065 128v7h2v-7zM1071 123l-1 4 1 -2 1 2zM1071 125l-1 4 1 -2 1 2zM1071 127l-1 4 1 -2 1 2zM1071 128l-1 4 1 -2 1 2zM1071 128v7h2v-7zM1078 115l-1 6 1 -2 1 2zM1078 118l-1 6 1 -2 1 2zM1078 121l-2 6 2 -2 2 2zM1078 124l-2 6 2 -2 2 2zM1078 127v7h2v-7zM1082 116l-1 6 1 -2 1 2zM1082 119l-1 6 1 -2 1 2zM1082 122l-2 6 2 -2 2 2zM1082 125l-2 6 2 -2 2 2zM1082 127v7h2v-7zM1087 119l-1 4 1 -2 1 2zM1087 121l-1 4 1 -2 1 2zM1087 123l-1 4 1 -2 1 2zM1087 125l-2 4 2 -2 2 2zM1087 126v7h2v-7zM1093 107l-1 9 1 -2 1 2zM1093 111l-2 9 2 -2 2 2zM1093 116l-3 9 3 -2 3 2zM1093 120l-3 9 3 -2 3 2zM1093 126v7h2v-7zM1100 102l-2 10 2 -2 2 2zM1100 107l-2 10 2 -2 2 2zM1100 112l-3 10 3 -2 3 2zM1100 117l-4 10 4 -2 4 2zM1100 125v7h2v-7zM1106 114l-1 5 1 -2 1 2zM1106 117l-1 5 1 -2 1 2zM1106 119l-2 5 2 -2 2 2zM1106 122l-2 5 2 -2 2 2zM1106 123v7h2v-7zM1109 98l-2 11 2 -2 2 2zM1109 103l-3 11 3 -2 3 2zM1109 109l-3 11 3 -2 3 2zM1109 114l-4 11 4 -2 4 2zM1109 123v7h2v-7zM1112 94l-2 12 2 -2 2 2zM1112 100l-3 12 3 -2 3 2zM1112 106l-4 12 4 -2 4 2zM1112 112l-4 12 4 -2 4 2zM1112 122v7h2v-7zM1118 104l-1 8 1 -2 1 2zM1118 108l-2 8 2 -2 2 2zM1118 112l-2 8 2 -2 2 2zM1118 116l-3 8 3 -2 3 2zM1118 121v7h2v-7zM1121 88l-2 13 2 -2 2 2zM1121 95l-3 13 3 -2 3 2zM1121 101l-4 13 4 -2 4 2zM1121 108l-5 13 5 -2 5 2zM1121 120v7h2v-7zM1127 103l-1 7 1 -2 1 2zM1127 107l-2 7 2 -2 2 2zM1127 110l-2 7 2 -2 2 2zM1127 114l-3 7 3 -2 3 2zM1127 118v7h2v-7zM1130 85l-2 13 2 -2 2 2zM1130 92l-3 13 3 -2 3 2zM1130 98l-4 13 4 -2 4 2zM1130 105l-5 13 5 -2 5 2zM1130 117v7h2v-7zM1134 98l-1 8 1 -2 1 2zM1134 102l-2 8 2 -2 2 2zM1134 106l-2 8 2 -2 2 2zM1134 110l-3 8 3 -2 3 2zM1134 116v7h2v-7zM1139 96l-1 9 1 -2 1 2zM1139 100l-2 9 2 -2 2 2zM1139 105l-3 9 3 -2 3 2zM1139 109l-3 9 3 -2 3 2zM1139 115v7h2v-7zM1143 77l-2 15 2 -2 2 2zM1143 84l-3 15 3 -2 3 2zM1143 92l-4 15 4 -2 4 2zM1143 99l-5 15 5 -2 5 2zM1143 113v7h2v-7zM1149 69l-3 17 3 -2 3 2zM1149 77l-4 17 4 -2 4 2zM1149 86l-5 17 5 -2 5 2zM1149 94l-6 17 6 -2 6 2zM1149 111v7h2v-7zM1155 94l-1 7 1 -2 1 2zM1155 98l-2 7 2 -2 2 2zM1155 101l-2 7 2 -2 2 2zM1155 105l-3 7 3 -2 3 2zM1155 109v7h2v-7zM1159 90l-1 8 1 -2 1 2zM1159 94l-2 8 2 -2 2 2zM1159 98l-2 8 2 -2 2 2zM1159 102l-3 8 3 -2 3 2zM1159 107v7h2v-7zM1166 71l-2 14 2 -2 2 2zM1166 78l-3 14 3 -2 3 2zM1166 85l-4 14 4 -2 4 2zM1166 92l-5 14 5 -2 5 2zM1166 104v7h2v-7zM1169 48l-4 22 4 -2 4 2zM1169 59l-5 22 5 -2 5 2zM1169 70l-6 22 6 -2 6 2zM1169 80l-8 22 8 -2 8 2zM1169 103v7h2v-7zM1177 67l-2 13 2 -2 2 2zM1177 74l-3 13 3 -2 3 2zM1177 80l-4 13 4 -2 4 2zM1177 87l-5 13 5 -2 5 2zM1177 99v7h2v-7zM1182 66l-2 13 2 -2 2 2zM1182 72l-3 13 3 -2 3 2zM1182 79l-4 13 4 -2 4 2zM1182 85l-5 13 5 -2 5 2zM1182 96v7h2v-7zM1186 37l-4 22 4 -2 4 2zM1186 48l-5 22 5 -2 5 2zM1186 59l-7 22 7 -2 7 2zM1186 70l-8 22 8 -2 8 2zM1186 94v7h2v-7zM1193 47l-3 17 3 -2 3 2zM1193 56l-4 17 4 -2 4 2zM1193 64l-5 17 5 -2 5 2zM1193 73l-6 17 6 -2 6 2zM1193 90v7h2v-7zM1198 19l-4 27 4 -2 4 2zM1198 32l-6 27 6 -2 6 2zM1198 46l-8 27 8 -2 8 2zM1198 59l-10 27 10 -2 10 2zM1198 88v7h2v-7zM1202 18l-4 26 4 -2 4 2zM1202 31l-6 26 6 -2 6 2zM1202 44l-8 26 8 -2 8 2zM1202 57l-10 26 10 -2 10 2zM1202 85v7h2v-7z"/><path fill="#173d62" d="M1010 168l-1 3 1 -2 1 2zM1010 169l-1 3 1 -2 1 2zM1010 171l-1 3 1 -2 1 2zM1010 172l-1 3 1 -2 1 2zM1010 171v7h2v-7zM1022 164l-1 4 1 -2 1 2zM1022 166l-1 4 1 -2 1 2zM1022 168l-1 4 1 -2 1 2zM1022 170l-2 4 2 -2 2 2zM1022 171v7h2v-7zM1029 158l-1 6 1 -2 1 2zM1029 161l-1 6 1 -2 1 2zM1029 164l-2 6 2 -2 2 2zM1029 167l-2 6 2 -2 2 2zM1029 170v7h2v-7zM1037 164l-1 4 1 -2 1 2zM1037 166l-1 4 1 -2 1 2zM1037 168l-1 4 1 -2 1 2zM1037 170l-1 4 1 -2 1 2zM1037 170v7h2v-7zM1048 152l-1 8 1 -2 1 2zM1048 156l-2 8 2 -2 2 2zM1048 160l-2 8 2 -2 2 2zM1048 164l-3 8 3 -2 3 2zM1048 169v7h2v-7zM1058 140l-2 12 2 -2 2 2zM1058 146l-3 12 3 -2 3 2zM1058 152l-4 12 4 -2 4 2zM1058 158l-4 12 4 -2 4 2zM1058 168v7h2v-7zM1070 145l-2 9 2 -2 2 2zM1070 150l-2 9 2 -2 2 2zM1070 154l-3 9 3 -2 3 2zM1070 159l-3 9 3 -2 3 2zM1070 166v7h2v-7zM1082 146l-1 8 1 -2 1 2zM1082 150l-2 8 2 -2 2 2zM1082 154l-2 8 2 -2 2 2zM1082 158l-3 8 3 -2 3 2zM1082 163v7h2v-7zM1091 111l-3 20 3 -2 3 2zM1091 121l-5 20 5 -2 5 2zM1091 131l-6 20 6 -2 6 2zM1091 141l-7 20 7 -2 7 2zM1091 161v7h2v-7zM1099 116l-3 17 3 -2 3 2zM1099 125l-4 17 4 -2 4 2zM1099 133l-5 17 5 -2 5 2zM1099 142l-6 17 6 -2 6 2zM1099 159v7h2v-7zM1109 112l-3 18 3 -2 3 2zM1109 121l-4 18 4 -2 4 2zM1109 130l-5 18 5 -2 5 2zM1109 138l-6 18 6 -2 6 2zM1109 156v7h2v-7zM1115 104l-3 20 3 -2 3 2zM1115 114l-5 20 5 -2 5 2zM1115 124l-6 20 6 -2 6 2zM1115 134l-7 20 7 -2 7 2zM1115 154v7h2v-7zM1126 99l-3 21 3 -2 3 2zM1126 109l-5 21 5 -2 5 2zM1126 120l-6 21 6 -2 6 2zM1126 130l-8 21 8 -2 8 2zM1126 151v7h2v-7zM1138 100l-3 19 3 -2 3 2zM1138 109l-4 19 4 -2 4 2zM1138 119l-6 19 6 -2 6 2zM1138 128l-7 19 7 -2 7 2zM1138 147v7h2v-7zM1152 88l-3 21 3 -2 3 2zM1152 98l-5 21 5 -2 5 2zM1152 109l-6 21 6 -2 6 2zM1152 119l-8 21 8 -2 8 2zM1152 141v7h2v-7zM1161 110l-2 12 2 -2 2 2zM1161 116l-3 12 3 -2 3 2zM1161 122l-3 12 3 -2 3 2zM1161 127l-4 12 4 -2 4 2zM1161 137v7h2v-7zM1171 75l-4 22 4 -2 4 2zM1171 86l-5 22 5 -2 5 2zM1171 97l-7 22 7 -2 7 2zM1171 108l-8 22 8 -2 8 2zM1171 132v7h2v-7zM1184 36l-6 34 6 -2 6 2zM1184 53l-8 34 8 -2 8 2zM1184 70l-10 34 10 -2 10 2zM1184 87l-13 34 13 -2 13 2zM1184 126v7h2v-7zM1198 83l-2 14 2 -2 2 2zM1198 90l-3 14 3 -2 3 2zM1198 97l-4 14 4 -2 4 2zM1198 105l-5 14 5 -2 5 2zM1198 118v7h2v-7z"/><path fill="#102f51" d="M1118 132l-2 14 2 -2 2 2zM1118 139l-3 14 3 -2 3 2zM1118 146l-4 14 4 -2 4 2zM1118 153l-5 14 5 -2 5 2zM1118 166v7h2v-7zM1138 98l-4 26 4 -2 4 2zM1138 111l-6 26 6 -2 6 2zM1138 124l-8 26 8 -2 8 2zM1138 136l-9 26 9 -2 9 2zM1138 164v7h2v-7zM1157 113l-3 18 3 -2 3 2zM1157 122l-4 18 4 -2 4 2zM1157 131l-5 18 5 -2 5 2zM1157 139l-6 18 6 -2 6 2zM1157 157v7h2v-7zM1173 75l-5 28 5 -2 5 2zM1173 89l-6 28 6 -2 6 2zM1173 103l-8 28 8 -2 8 2zM1173 117l-10 28 10 -2 10 2zM1173 147v7h2v-7zM1199 37l-6 33 6 -2 6 2zM1199 54l-8 33 8 -2 8 2zM1199 70l-10 33 10 -2 10 2zM1199 87l-12 33 12 -2 12 2zM1199 125v7h2v-7z"/><path fill="#102f51" d="m1118 170 82-45v55h-127z"/><path class="day" fill="url(#mist)" d="M0 0h1200v180H0z"/></svg>
+</div>
+    <div class="hero-copy">
+      <div class="hero-title"><h1 id="boardName"></h1><button class="icon" id="lockBoard" aria-label="Bloquear quadro" title="Bloquear quadro" hidden><span data-icon="lock"></span></button><button id="boardSettings" class="icon" aria-label="Configurações do quadro" title="Configurações do quadro"><span data-icon="more"></span></button></div>
+      <p id="boardSubtitle"></p>
+      <div id="stats" aria-label="Progresso das tarefas"><span class="meter"><progress id="completion" value="0" max="100" aria-label="Tarefas concluídas"></progress><span class="meter-fill" aria-hidden="true"></span></span><b id="percentage"></b></div>
+    </div>
+  </section>
+  <section id="privateBoard" hidden aria-labelledby="privateTitle">
+    <form id="unlockForm" autocomplete="off">
+      <div class="lock-emblem" aria-hidden="true"><span data-icon="lock"></span></div>
+      <h2 id="privateTitle">Quadro bloqueado</h2>
+      <p>Digite a senha numérica para acessar <strong id="privateName"></strong>.</p>
+      <div class="field pin-entry">
+        <input id="unlockPin" type="password" inputmode="numeric" maxlength="12" aria-label="Senha do quadro" aria-describedby="unlockError" autocomplete="off" placeholder="Senha numérica">
+        <button type="button" class="icon" id="showPin" aria-label="Mostrar senha" aria-pressed="false"><span data-icon="review"></span></button>
+      </div>
+      <p class="pin-error" role="alert" id="unlockError"></p>
+      <button class="primary" id="unlockBoard" type="submit">Desbloquear <span data-icon="arrow"></span></button>
+    </form>
+  </section>
+  <div class="toolbar">
+    <div class="view-switch" role="group" aria-label="Visualização"><span class="selection-pill" aria-hidden="true"></span><button id="kanbanView" class="active" aria-pressed="true"><span data-icon="board"></span>Quadro</button><button id="listView" aria-pressed="false"><span data-icon="list"></span>Lista</button></div>
+    <div class="tools">
+      <label class="search-wrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar tarefas" aria-label="Buscar tarefa" autocomplete="off"><kbd>/</kbd></label>
+      <div class="filter-wrap">
+        <button id="filterToggle" aria-expanded="false" aria-controls="filterPane"><span data-icon="sliders"></span><span>Filtros</span><b id="filterCount" hidden></b></button>
+        <section id="filterPane" class="hidden" aria-label="Filtros do quadro">
+          <div class="filter-head"><strong>Filtros</strong><button id="dismissFilters" class="icon" aria-label="Fechar filtros"><span data-icon="close"></span></button></div>
+          <label for="priorityFilter">Prioridade</label><select id="priorityFilter" aria-label="Prioridade"><option value="">Todas as prioridades</option><option value="urgente">Urgente</option><option value="alta">Alta</option><option value="media">Média</option><option value="baixa">Baixa</option></select>
+          <label for="dueFilter">Prazo</label><select id="dueFilter" aria-label="Prazo"><option value="">Todos os prazos</option><option value="today">Hoje</option><option value="late">Atrasadas</option><option value="week">Próximos 7 dias</option><option value="none">Sem prazo</option></select>
+          <button id="clearFilters"><span data-icon="reset"></span>Limpar filtros e busca</button>
+        </section>
+      </div>
+      <button class="primary" id="newTask"><span data-icon="plus"></span>Nova tarefa</button>
+    </div>
+  </div>
+  <p id="privateHint" hidden>Os quadros protegidos ficam fora da visão geral. Abra cada um em Meus quadros.</p>
+  <div id="filterFeedback" class="hidden" role="status"></div>
+  <div id="board" class="board"></div><div id="list" class="listview hidden"></div>
+</main>
+</div>
+<dialog id="taskDialog" class="modal"><form id="taskForm"><div class="modal-head"><h2 id="taskHeading">Nova tarefa</h2><button type="button" class="icon" data-close="taskDialog" aria-label="Fechar">×</button></div><div class="field"><label for="taskTitle">Título *</label><input id="taskTitle" spellcheck="false" autocorrect="off" required maxlength="150" placeholder="O que vamos fazer?"></div><div class="field"><label for="taskDesc">Descrição</label><textarea id="taskDesc" spellcheck="false" autocorrect="off" placeholder="Detalhes da tarefa..."></textarea></div><div class="form-grid"><div class="field"><label for="taskBoard">Quadro</label><select id="taskBoard"></select></div><div class="field"><label for="taskColumn">Status</label><select id="taskColumn"></select></div><div class="field"><label for="taskPriority">Prioridade</label><div class="priority-picker"><span id="priorityPreview" aria-hidden="true"></span><select id="taskPriority"><option value="baixa">Baixa</option><option value="media">Média</option><option value="alta">Alta</option><option value="urgente">Urgente</option></select></div></div><div class="field"><label for="taskDue">Prazo</label><input type="date" id="taskDue"></div><div class="field"><label for="taskPerson">Responsável</label><input id="taskPerson" placeholder="Nome"></div><div class="field"><label for="taskTag">Etiqueta</label><input id="taskTag" spellcheck="false" autocorrect="off" placeholder="Ex.: Desenvolvimento"></div></div><label class="motion-row"><span>Animar prioridade desta tarefa<small id="motionHint" hidden></small></span><input type="checkbox" role="switch" id="taskMotion" checked><span class="ios-switch" aria-hidden="true"></span></label><div class="field"><label>Checklist <span id="checkProgress" class="small"></span></label><div id="checklist"></div><div class="checkadd"><input id="checkInput" spellcheck="false" autocorrect="off" placeholder="Adicionar subtarefa"><button type="button" id="checkAdd" aria-label="Adicionar subtarefa"><span data-icon="plus"></span></button></div></div><div class="modal-footer"><button type="button" class="danger hidden" id="deleteTask">Excluir</button><button type="button" id="duplicateTask" class="hidden">Duplicar</button><button type="button" data-close="taskDialog">Cancelar</button><button class="primary" type="submit">Salvar tarefa</button></div></form></dialog>
+<dialog id="tabConflict" class="modal" aria-labelledby="tabTitle">
+  <h2 id="tabTitle">Quadro atualizado em outra aba</h2>
+  <p>Recarregue para ver a versão salva. Edições pendentes nesta aba serão descartadas.</p>
+  <div class="modal-footer"><button id="reloadBoard" type="button" class="primary">Recarregar</button></div>
+</dialog>
+<dialog id="nameDialog" class="modal"><form id="nameForm"><div class="modal-head"><h2 id="nameHeading"></h2><button type="button" class="icon" data-close="nameDialog" aria-label="Fechar">×</button></div><div class="field"><label for="nameInput">Nome</label><input id="nameInput" spellcheck="false" autocorrect="off" required maxlength="60"></div><section id="boardPrivacy" hidden>
+  <label class="motion-row" id="pinSwitchRow">
+    <span><span data-icon="lock"></span> Proteger com senha</span>
+    <input id="usePin" type="checkbox" role="switch" aria-controls="pinFields">
+    <span class="ios-switch" aria-hidden="true"></span>
+  </label>
+  <div id="pinManage" hidden>
+    <div class="pin-status"><span data-icon="lock"></span> Quadro protegido</div>
+    <div class="pin-options"><button type="button" id="changePin" aria-pressed="false">Alterar senha</button><button type="button" id="removePin" aria-pressed="false">Remover senha</button></div>
+  </div>
+  <div id="pinFields" hidden>
+    <div class="field" id="oldPinRow" hidden><label for="oldPin">Senha atual</label><input id="oldPin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></div>
+    <div id="newPinRows">
+      <div class="field"><label for="newPin">Senha numérica</label><input id="newPin" type="password" inputmode="numeric" maxlength="12" placeholder="4 a 12 dígitos" autocomplete="new-password"></div>
+      <div class="field"><label for="repeatPin">Confirmar senha</label><input id="repeatPin" type="password" inputmode="numeric" maxlength="12" placeholder="Repita a senha" autocomplete="new-password"></div>
+    </div>
+    <p id="pinAdvice"></p>
+  </div>
+  <p role="alert" id="pinError" class="pin-error"></p>
+</section>
+<div id="columnOptions" class="hidden"><div class="field"><label for="colColor">Cor</label><input id="colColor" type="color"></div><label class="motion-row"><span>Marcar tarefas como concluídas</span><input id="colDone" type="checkbox" role="switch"><span class="ios-switch" aria-hidden="true"></span></label></div><div class="modal-footer"><button type="button" id="deleteEntity" class="danger hidden">Excluir</button><button type="button" data-close="nameDialog">Cancelar</button><button type="submit" class="primary">Salvar</button></div></form></dialog><div id="toast" class="toast hidden" role="status"></div>
+
+<dialog id="cardMenu" aria-labelledby="cardMenuTitle">
+  <div class="sheet-body">
+    <h2 id="cardMenuTitle"></h2>
+    <button type="button" id="menuEdit">Editar tarefa <span data-icon="pencil"></span></button>
+    <button type="button" id="menuMotion" role="switch" aria-checked="true"><span>Animar prioridade<small id="menuMotionHint" hidden></small></span><span class="ios-switch" aria-hidden="true"></span></button>
+    <button type="button" id="menuTrash" class="danger">Mover para a lixeira <span data-icon="trash"></span></button>
+  </div>
+  <button type="button" id="menuCancel">Cancelar</button>
+</dialog>
+<template id="littleSweeper"><svg class="dino" viewBox="0 0 240 184" aria-hidden="true" focusable="false">
+  <ellipse cx="113" cy="157" rx="91" ry="8" fill="var(--dino-shadow)"/>
+  <g class="cobweb" fill="none" stroke="var(--silk)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55">
+    <path d="M148 153h64V86M212 153l-60-30m60 30-41-52m41 52-18-64"/>
+    <path d="M153 153q9-13-1-30 17-3 19-22 16 5 23-12 10 7 18-3M169 153q7-11 1-21 14-3 12-17 12 4 17-7 8 5 13-2M185 153q5-6 0-13 9-1 9-10 7 2 10-4 4 3 8-1M198 153q2-3 0-7 5 0 5-4 4 1 5-3l4 1"/>
+    <path d="M212 86V67m-60 56-7-3m26-19-7-9m30-3-3-10" opacity=".5"/>
+  </g>
+  <g class="dino-tail">
+    <path fill="#379c88" d="M79 104C50 133 39 109 20 103 9 99 10 112 16 125c10 24 44 29 68 10Z"/>
+    <path fill="#65d9ad" d="M74 110c-26 20-44-4-53-5-14-4-2 19 5 25 16 13 36 7 50 1Z"/>
+    <path fill="#c8f1b5" d="M15 109q5 32 53 20l-1 11q-41 12-52-31Z"/>
+    <path fill="#28a88b" d="M36 116q-1-4 4-3t5 5q-3 3-9-2m17 6q0-4 6-3t3 5q-10 4-9-2"/>
+  </g>
+  <path fill="#299982" d="M100 123q9-8 17 1l3 16q16 7 7 14-7 4-22 1l-11-8z"/>
+  <path fill="#62c79c" d="M101 132q10-6 15 1l2 11q10 3 9 7-3 5-18 2l-9-5z"/>
+  <path fill="#fff0c2" d="M117 154q1-7 5-6l1 6m-11 0q0-7 4-6v6"/>
+  <g class="dino-body">
+    <path fill="#ffad58" stroke="#e98742" stroke-width="1.5" d="M66 113q-22-5-8-16l10-2q-22-10-5-18l15-2 6 25z"/>
+    <path fill="#22977e" d="M77 77q-22 20-20 48c2 30 54 37 65 8q5-11-1-26l-8-30Z"/>
+    <path fill="#61d4a7" d="M78 78c-18 18-22 47-13 57q19 20 46 7 14-10 10-30l-8-33z"/>
+    <path fill="#fcf1bc" d="M91 97q-26 51 12 49 22-6 16-34l-4-13Z"/>
+    <path d="M93 119q11 5 23 1m-24 10q13 4 23 0" stroke="#ebcf8c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path fill="#2aaf8d" d="M64 108q0-5 4-5t4 5q-3 5-8 0m5 9q0-6 5-4t1 6q-6 2-6-2"/>
+    <path fill="#38ac89" d="M113 93q7-7 20 0t-5 13l-13-2z"/>
+    <g class="dino-head">
+      <path fill="#ffa348" stroke="#e3893d" stroke-width="1.5" d="M69 67Q43 52 62 46L72 45Q51 27 78 30L87 33Q80 8 99 19L111 36Z"/>
+      <path fill="#299b85" d="M68 89C42 50 75 20 110 27 126 29 138 39 138 56c15 0 22 9 22 22 0 20-18 28-45 28-20 1-38-5-47-17Z"/>
+      <path fill="#75e1b6" d="M67 82C50 47 79 23 108 28c19 3 27 12 27 31 16-2 23 8 23 19 0 21-25 24-43 24-24 0-40-6-48-20Z"/>
+      <path fill="#a5f0c4" d="M97 82q12-19 37-22c23-4 32 26 9 36-14 6-38 5-46-14Z"/>
+      <path fill="#c5f8dc" d="M78 42q10-12 30-10 8 3 1 5-18-1-27 8-7 3-4-3Z"/>
+      <path fill="#38b294" d="M67 57q1-9 7-6t-1 10q-6 2-6-4m8-9q2-6 6-3t-2 6q-4 1-4-3"/>
+      <g class="dino-eye">
+        <ellipse cx="98" cy="62" rx="10.5" ry="12.7" fill="#fffef7"/>
+        <ellipse cx="100" cy="63" rx="8.7" ry="11" fill="#123745"/>
+        <ellipse cx="98" cy="58" rx="3.5" ry="3.6" fill="white"/><circle cx="104" cy="66" r="1.6" fill="#9bedef"/>
+      </g>
+      <path d="M90 44q6-4 12-2" fill="none" stroke="#348e76" stroke-linecap="round" stroke-width="2.6"/>
+      <ellipse fill="#ff9f96" cx="85" cy="78" rx="8.5" ry="4.5"/><path d="m82 77 1 2m3-2 1 2" stroke="#ffcec1" stroke-width="1.8" stroke-linecap="round"/>
+      <g fill="#328572"><ellipse cx="135" cy="69" rx="2.5" ry="3.1"/><ellipse cx="147" cy="69" rx="2.1" ry="2.8"/></g>
+      <path d="M110 82q10 8 23 3-12 17-23-3Z" fill="#24515a"/><path d="M116 89q6-2 11 0-6 6-11 0" fill="#ff9897"/>
+      <path fill="#fff" d="m114 84 5 2-3 3z"/>
+      <path d="M110 82q10 8 23 3" stroke="#254657" stroke-linecap="round" stroke-width="2.3" fill="none"/>
+    </g>
+  </g>
+  <path fill="#27967d" d="M63 123q7-11 19-2 7 6 5 20 13 5 8 13-2 6-21 3-14-3-11-34Z"/>
+  <path fill="#62d5a7" d="M63 124q8-11 17-3 6 6 4 22 12 4 9 10-2 3-17 1-12-3-13-30Z"/>
+  <path fill="#fff0c2" d="M79 154q1-9 5-6l1 7m1 0q0-8 4-6l2 5"/>
+  <g class="sweep">
+    <path d="m126 90 38 47" stroke="#884c2e" stroke-width="6.8" stroke-linecap="round"/>
+    <path d="m125.5 89.6 38 47" stroke="#f4ae61" stroke-width="4.2" stroke-linecap="round"/>
+    <path fill="#b96b2e" d="M152 133q4-10 12-8 6 10 23 16-6 11-31 17 3-13-4-25Z"/>
+    <path fill="#ffd067" d="M153 131q5-7 10-6 7 9 24 15-13 13-30 16 3-13-4-25Z"/>
+    <path d="m158 133 5 19m-2-20q3 11 9 17m-5-17q4 8 12 13m-6-10 11 7" stroke="#e59834" stroke-linecap="round" stroke-width="2" fill="none"/>
+    <path d="m151 133 12-9 5 6-14 9z" fill="#ba5430"/><path d="m153 134 11-8" stroke="#ff8864" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g class="paw"><path d="M94 111q6-9 19-4l18-11c12-6 18 11 9 16l-26 10q-19 2-20-11Z" fill="#269b82"/><path d="M94 110q5-8 18-4l19-11c9-6 17 8 8 13l-25 11q-19 1-20-9Z" fill="#67dbae"/><path d="m135 99 2 4m-6-2 2 4" stroke="#b4f4cb" stroke-linecap="round" stroke-width="2.6"/></g>
+  <g class="dust-puff" fill="var(--dust)"><circle cx="175" cy="147" r="5"/><circle cx="181" cy="141" r="7"/><circle cx="190" cy="145" r="5"/><circle cx="199" cy="137" r="2.6"/><circle cx="183" cy="130" r="2"/></g>
+  <g class="clean-spark" fill="#ffbd56"><path d="m189 94 2.8 9 8 3-8 3-2.8 9-3-9-8-3 8-3Z"/><path d="m206 72 2 6 5 2-5 2-2 6-2-6-6-2 6-2Z"/></g>
+</svg></template>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/priority-icons.js"></script>
+<script src="assets/js/senha.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/workspace.js"></script>
+<script src="assets/js/prioridades.js"></script>
+</body>
+</html>

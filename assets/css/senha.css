@@ -1,0 +1,45 @@
+/* Board privacy */
+#lockBoard.icon{color:inherit;background:#ffffff60;box-shadow:inset 0 0 0 1px #fff4;backdrop-filter:blur(14px);width:31px;height:31px}
+.dark #lockBoard.icon{background:#ffffff20}
+#lockBoard.icon:hover{color:var(--accent);background:var(--panel)}
+#lockBoard .svg-icon,.pin-status .svg-icon,#pinSwitchRow .svg-icon{width:17px;height:17px}
+#privateHint{font-size:.86rem;line-height:1.5;color:var(--secondary);margin:0 0 16px}
+#privateBoard{display:grid;place-items:center;padding:clamp(30px,8vh,92px) 0}
+#unlockForm{width:min(100%,390px);border:1px solid var(--hairline);border-radius:30px;text-align:center;padding:32px;background:var(--glass);box-shadow:0 15px 45px #1026460c,0 1px 3px #1938540a;animation:sheet-in .38s var(--ease)}
+.lock-emblem{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 18px;border-radius:21px;color:white;background:linear-gradient(150deg,#66baff,#187fff 58%,#0656ce);box-shadow:inset 0 1px 2px #ffffff77,0 7px 16px #1679ef33}
+.lock-emblem .svg-icon{width:32px;height:32px;stroke-width:1.7}
+#privateTitle{margin:0;font-size:1.45rem;font-weight:670;letter-spacing:-.04em}
+#unlockForm p,#pinAdvice,#tabConflict p{font-size:.91rem;color:var(--secondary);line-height:1.45;margin:9px 0 20px;overflow-wrap:anywhere}
+#unlockForm button.primary{width:100%;min-height:46px;font-size:.98rem;border-radius:16px}
+.pin-entry{position:relative;margin-bottom:13px}
+#unlockPin{height:50px;padding:0 46px;text-align:center;font-size:1.15rem;letter-spacing:.19em;font-variant-numeric:tabular-nums;border-radius:16px}
+#unlockPin::placeholder{letter-spacing:normal;font-size:.95rem}
+#showPin.icon{position:absolute;inset:5px 5px auto auto;width:40px;height:40px}
+#showPin[aria-pressed=true]{color:var(--accent);background:var(--soft)}
+#boardPrivacy{margin-top:18px}
+.pin-status,#pinSwitchRow>span:first-child{display:flex;align-items:center;gap:9px}
+.pin-status,#pinSwitchRow .svg-icon{color:var(--accent)}
+.pin-status{font-weight:600;font-size:.94rem}
+.pin-options{display:flex;background:var(--bg);border-radius:14px;padding:4px;gap:3px;margin:12px 0 16px}
+.pin-options button{flex:1;background:transparent;border-color:transparent;padding:9px 4px;border-radius:11px}
+.pin-options button[aria-pressed=true]{box-shadow:var(--depth);background:var(--panel);color:var(--accent)}
+.pin-options #removePin{color:var(--danger,#c32d3e)}
+#pinFields{animation:appear .26s var(--ease)}
+#pinAdvice{font-size:.84rem;margin:4px 0 0}
+#unlockForm .pin-error,.pin-error{color:var(--danger,#ba2844);font-size:.86rem;line-height:1.4;margin:6px 0 13px}
+.pin-error:empty{display:none}
+#tabConflict{width:min(96%,410px)}
+@media(max-width:600px){
+  #privateBoard{padding:30px 0}
+  #unlockForm{padding:26px 19px}
+  #nameDialog .modal-footer{gap:0}
+  #nameDialog .modal-footer button{padding-inline:10px}
+  #pinFields input{font-size:16px}
+  .hero-title:has(#lockBoard:not([hidden])){gap:6px}
+}
+
+#unlockForm p{text-wrap:balance}
+.lock-emblem{transition:transform .35s var(--bounce)}
+#unlockForm:focus-within .lock-emblem{transform:translateY(-2px) scale(1.04)}
+#tabConflict::backdrop{background:var(--bg)}
+
