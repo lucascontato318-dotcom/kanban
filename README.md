@@ -36,7 +36,9 @@ O botão **Sincronizar** funciona na página HTTPS publicada em `<usuário>.gith
 1. Mantenha um repositório **privado** chamado `kanban-dados` na mesma conta que publica o site. Ele precisa de um `dados.json` na raiz da branch padrão. Para um repositório novo, use `{"format":"flow-v1","data":null}`. Não substitua um arquivo existente.
 2. No GitHub, crie um [token de acesso restrito](https://github.com/settings/personal-access-tokens/new) com expiração. Marque **Only select repositories**, selecione apenas `kanban-dados` e escolha **Contents → Read and write**. Nunca coloque o token no código, no backup ou em um commit.
 3. No dispositivo que já tem seus quadros, exporte um backup. Na versão publicada, importe esse backup antes do primeiro envio. Clique em **Sincronizar**, informe o token no campo próprio e confirme a versão correta.
-4. Em outro dispositivo, conecte e escolha **Usar versão do GitHub**. O token fica apenas na memória da aba e precisa ser informado novamente depois de recarregar.
+4. Em outro dispositivo, conecte e escolha **Usar versão do GitHub**. Ative **Lembrar neste navegador** em cada dispositivo pessoal para reconectar depois de recarregar. Desmarque em dispositivos compartilhados.
+
+**Desconectar** apaga o acesso salvo neste navegador e mantém os quadros locais. O token salvo fica criptografado no IndexedDB com uma chave não exportável guardada no mesmo perfil. Quem puder usar esse perfil ou executar scripts na mesma origem poderá usar a conexão. Em caso de perda do dispositivo, revogue o token no GitHub. Se o token expirar ou for revogado, você precisará configurar outro.
 
 O aplicativo confere atualizações a cada 30 segundos enquanto a aba está visível e envia edições depois de uma breve pausa. Para receber uma versão remota, feche os editores e bloqueie qualquer quadro privado aberto. Se as duas cópias mudarem, faça um backup local antes de escolher qual manter. A escolha vale para o espaço inteiro.
 

@@ -252,13 +252,15 @@
     <div class="modal-head"><h2 id="syncHeading">Sincronizar</h2><button type="button" class="icon" data-close="syncDialog" aria-label="Fechar"></button></div>
     <p id="syncInfo" role="status">Seus quadros estão salvos neste navegador.</p>
     <section id="syncSetup">
-      <p>Use um token exclusivo para o repositório privado <strong>kanban-dados</strong>. O token fica na memória desta aba até você desconectar ou recarregar.</p>
+      <p>Use um token exclusivo para o repositório privado <strong>kanban-dados</strong>. Nunca use a senha da conta neste campo.</p>
       <ol>
-        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Crie um token de acesso restrito</a> no GitHub.</li>
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=Flow%20Kanban&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">Crie um token de acesso restrito</a> no GitHub.</li>
         <li>Em <b>Only select repositories</b>, marque apenas <b>kanban-dados</b>. Em <b>Contents</b>, escolha <b>Read and write</b>.</li>
       </ol>
+      <label class="motion-row"><span>Lembrar neste navegador<small>Use só em um dispositivo pessoal.</small></span><input type="checkbox" role="switch" id="rememberDevice" checked><span class="ios-switch" aria-hidden="true"></span></label>
       <div class="field"><label for="syncToken">Token do GitHub</label><input type="password" id="syncToken" placeholder="Token de acesso restrito" autocomplete="off" spellcheck="false"></div>
     </section>
+    <p id="syncDevice" hidden></p>
     <section id="syncChoices" class="sync-options" hidden>
       <p id="syncCount"></p>
       <button id="syncDownload" class="primary" type="button">Usar versão do GitHub</button>
@@ -279,6 +281,7 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/workspace.js"></script>
 <script src="assets/js/prioridades.js"></script>
+<script src="assets/js/device.js"></script>
 <script src="assets/js/sync.js"></script>
 </body>
 </html>

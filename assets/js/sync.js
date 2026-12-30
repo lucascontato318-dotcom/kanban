@@ -1,7 +1,7 @@
 'use strict';
 
 // Only the encrypted/public representation already saved by Flow may leave the device.
-// The GitHub credential lives in this closure until disconnect or page reload.
+// Optional device storage is separate from boards, backups and the GitHub data file.
 (() => {
   const host = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
   const repo = host && host[1] + '/kanban-dados';
@@ -13,6 +13,12 @@
   let token = '', base = null, remote = null, choice = false, busy = false;
   let debounce, paused = false, retryAfter = 0;
 
+  const supported = !!repo && location.protocol==='https:' && window.top===window.self;
+  const device = deviceConnection(repo);
+  const channel = supported && typeof BroadcastChannel!=='undefined' ? new BroadcastChannel('flow-device-sync') : null;
+  let deviceId = '', storageError = false, connecting = false, persistenceRequested = false;
+  let revision=0;
+
   function status(message, type='idle') {
     info.textContent = message;
     $('syncBadge').dataset.status = type;
@@ -21,19 +27,37 @@
   }
   function controls() {
     $('syncSetup').hidden = !!token;
-    $('syncStop').hidden = !token;
+    $('syncStop').hidden = !token && !storageError;
+    $('syncDevice').hidden = !token && !storageError;
+    $('syncDevice').textContent = storageError ? 'O armazenamento local falhou. Use Desconectar para limpar o acesso ou confira os dados do site.' :
+      deviceId ? 'Conexão salva neste navegador. Desconectar remove o acesso salvo.' : 'Conexão válida somente nesta aba.';
+    $('rememberDevice').disabled=busy;
     $('syncNow').textContent = token ? 'Verificar agora' : 'Conectar';
     $('syncChoices').hidden = !choice;
     $('syncDownload').hidden = !remote?.data;
     $('syncUpload').textContent = remote?.data ? 'Usar versão deste dispositivo' : 'Enviar deste dispositivo';
     for(const id of ['syncNow','syncToken','syncStop','syncUpload','syncDownload'])$(id).disabled=busy;
   }
-  function stop() {
+  async function stop(notifyTabs=true) {
+    const oldId=deviceId, remove=!!oldId||storageError;
+    revision++;
+    deviceId='';
+    connecting=persistenceRequested=false;
     clearTimeout(debounce);
     token = ''; base = remote = null; choice = paused = false;
     $('syncToken').value = '';
     $('syncCount').textContent = '';
     status('Sincronização desativada. Os dados locais foram mantidos.');
+    if(remove && notifyTabs){
+      try{
+        await device.forget(oldId);
+        storageError=false;
+        channel?.postMessage({clear:oldId});
+      }catch{
+        storageError=true;
+        status('Não foi possível remover o acesso salvo. Limpe os dados deste site após exportar um backup.','error');
+      }
+    }
     controls();
   }
   function local() {
@@ -75,7 +99,7 @@
       throw Error('Limite do GitHub atingido. Aguarde antes de tentar novamente.');
     }
     if([401,403,404].includes(response.status)){
-      stop();
+      await stop();
       throw Error('Confira o token, o repositório kanban-dados e a permissão de leitura e escrita em Contents.');
     }
     throw Error('GitHub indisponível. A cópia local continua salva.');
@@ -83,7 +107,7 @@
   async function checkRepo() {
     const metadata=await request();
     if(metadata.private!==true||metadata.full_name?.toLowerCase()!==repo){
-      stop();
+      await stop();
       throw Error('Conexão recusada. O destino precisa ser o repositório privado kanban-dados desta conta.');
     }
   }
@@ -102,13 +126,18 @@
     status(remote.data?'As versões são diferentes. Exporte um backup e escolha qual manter.':'Nenhum dado no GitHub. Confirme o primeiro envio no dispositivo que contém seus quadros.','wait');
     if(!dialog.open)notify('Abra Sincronizar para escolher a versão dos quadros.');
   }
-  function accept(data,sha) {
+  async function accept(data,sha) {
+    const changed=base?.sha!==sha;
     base={sha,text:snapshot(data)};
     choice=false;
     remote=null;
     status('Sincronizado às '+new Date().toLocaleTimeString('pt-BR')+'.','ok');
+    if(deviceId && changed){
+      try { await device.checkpoint(deviceId,base); }
+      catch { storageError=true; }
+    }
   }
-  function download(manual) {
+  async function download(manual) {
     if(!privacy.canReceive()||document.querySelector('dialog[open]:not(#syncDialog)')||dragId){
       status('Feche a edição e bloqueie o quadro protegido para receber a atualização.','wait');
       return;
@@ -122,47 +151,56 @@
     state=next;
     scope='board'; view='kanban';
     render();
-    accept(next,remote.sha);
+    await accept(next,remote.sha);
   }
   async function upload(manual) {
     if(manual&&!confirm(remote.data?'Substituir a versão do GitHub pelos quadros deste dispositivo?':'Enviar os quadros deste dispositivo ao repositório privado e iniciar a sincronização?'))return;
     await checkRepo();
     const data=local();
-    if(!manual&&snapshot(data)===base.text){accept(data,base.sha);return;}
+    if(!manual&&snapshot(data)===base.text){await accept(data,base.sha);return;}
     const result=await request(file,{
       message:'Atualiza os quadros do Flow',sha:remote.sha,
       content:encode(JSON.stringify({format:'flow-v1',data}))
     });
     if(!result.content?.sha)throw Error('O GitHub não confirmou o envio. Verifique novamente.');
-    accept(data,result.content.sha);
+    await accept(data,result.content.sha);
     if(snapshot(local())!==base.text)schedule();
   }
   async function sync(action='check') {
     if(busy||!token||$('tabConflict').open)return;
     if(Date.now()<retryAfter){status('Aguarde o limite de requisições do GitHub.','wait');return;}
+    const started=revision;
     busy=true; paused=false;
     controls();
     status('Verificando o repositório privado…','wait');
     try{
       if(!await privacy.ready())throw Error('Há uma alteração pendente. Salve o quadro antes de continuar.');
-      if(!base||action!=='check')await checkRepo();
+      if(connecting||!base||action!=='check')await checkRepo();
       const previous=remote?.sha;
       remote=await readRemote();
+      if(started!==revision)return;
+      if(connecting && persistenceRequested && !deviceId){
+        try{
+          deviceId=await device.remember(token);
+          storageError=false;
+        }catch{storageError=true;}
+      }
+      connecting=false;
       const here=snapshot(local());
-      if(remote.data&&snapshot(remote.data)===here){accept(remote.data,remote.sha);return;}
+      if(remote.data&&snapshot(remote.data)===here){await accept(remote.data,remote.sha);return;}
       if(action!=='check'&&choice&&previous===remote.sha){
         choose();
-        if(action==='download'&&remote.data)download(true);
+        if(action==='download'&&remote.data)await download(true);
         if(action==='upload')await upload(true);
       }else if(!base||choice||!remote.data){
         choose();
       }else if(remote.sha===base.sha){
         await upload(false);
       }else if(here===base.text){
-        download(false);
+        await download(false);
       }else choose();
     }catch(error){
-      paused=true;
+      paused=!(error instanceof TypeError || error.name==='TimeoutError');
       choice=false;
       status(error instanceof TypeError||error.name==='TimeoutError'?'Falha de rede. Confira a conexão e tente novamente.':error.message,'error');
     }finally{
@@ -184,7 +222,7 @@
   dialog.onclose=()=>{$('syncToken').value='';};
   $('syncForm').onsubmit=event=>{
     event.preventDefault();
-    if(!repo||location.protocol!=='https:'||window.top!==window.self){
+    if(!supported){
       status('Conecte pelo endereço HTTPS do seu site no GitHub Pages.','error');
       $('syncToken').value='';
       return;
@@ -197,12 +235,17 @@
         return;
       }
       token=input;
+      connecting=true;
+      persistenceRequested=$('rememberDevice').checked;
     }
     sync();
   };
   $('syncDownload').onclick=()=>sync('download');
   $('syncUpload').onclick=()=>sync('upload');
-  $('syncStop').onclick=stop;
+  $('syncStop').onclick=()=>stop();
+  if(channel)channel.onmessage=event=>{
+    if(deviceId && event.data?.clear===deviceId)stop(false);
+  };
   $('syncBackup').onclick=()=>$('exportBtn').click();
   window.addEventListener('flow-saved',schedule);
   window.addEventListener('online',()=>{if(token&&!choice)sync();});
@@ -211,4 +254,30 @@
   }
   document.addEventListener('visibilitychange',refresh);
   setInterval(refresh,30000);
+  async function reconnect(){
+    if(!supported)return;
+    busy=true;
+    controls();
+    try {
+      const saved=await device.restore();
+      if(!saved)return;
+      deviceId=saved.session;
+      token=saved.token;
+      connecting=true;
+      if(saved.checkpoint){
+        const here=snapshot(local());
+        const matches=await device.digest(here)===saved.checkpoint.hash;
+        if(matches)base={sha:saved.checkpoint.sha,text:here};
+      }
+    }catch{
+      storageError=true;
+      status('Não foi possível recuperar a conexão. Confira o armazenamento do navegador.','error');
+      return;
+    }finally{
+      busy=false;
+      controls();
+    }
+    await sync();
+  }
+  reconnect();
 })();
