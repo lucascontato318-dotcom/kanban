@@ -127,7 +127,7 @@ function render(){
     $('board').querySelector('.lanes').scrollLeft=scroll;
   }else{
     const items=r.filter(({b,t})=>filtered(b,t));
-    $('list').innerHTML=`<table><thead><tr><th>Tarefa</th><th>Quadro / Status</th><th>Prioridade</th><th>Prazo</th><th>Responsável</th><th aria-label="Opções"></th></tr></thead><tbody>${items.map(({b,t})=>`<tr tabindex="0" aria-label="Editar ${esc(t.title)}" data-task="${esc(t.id)}" data-b="${esc(b.id)}"><td><strong>${esc(t.title)}</strong><div class="small">${esc(t.tag)}</div></td><td>${esc(b.name)} / ${esc(b.columns.find(c=>c.id===t.column)?.name||'')}</td><td>${priorityBadge(t)}</td><td class="${overdue(b,t)?'late':''}">${dateLabel(t.due)}</td><td>${esc(t.person||'—')}</td><td>${actionButton(t)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">'+emptyScene(query||activeFilters.length,0)+'</td></tr>'}</tbody></table>`;
+    $('list').innerHTML=`<table><thead><tr><th>Tarefa</th><th>Quadro / Status</th><th>Prioridade</th><th>Prazo</th><th>Responsável</th><th aria-label="Opções"></th></tr></thead><tbody>${items.map(({b,t})=>`<tr tabindex="0" aria-label="Editar ${esc(t.title)}" data-task="${esc(t.id)}" data-b="${esc(b.id)}"><td><strong>${esc(t.title)}</strong><div class="small">${esc(t.tag)}</div></td><td>${esc(b.name)} / ${esc(b.columns.find(c=>c.id===t.column)?.name||'')}</td><td>${priorityBadge(t)}</td><td class="${overdue(b,t)?'late':''}">${t.due?dateLabel(t.due):'Sem prazo'}</td><td class="${t.person?'':'unassigned'}">${esc(t.person||'—')}</td><td>${actionButton(t)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">'+emptyScene(query||activeFilters.length,0)+'</td></tr>'}</tbody></table>`;
   }
 }
 
