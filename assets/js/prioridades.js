@@ -3,7 +3,7 @@
   const menu=$('cardMenu');
   const sheet=matchMedia('(max-width: 600px)');
   let selected=null;
-  $('motionToggle').onclick=()=>{
+  $('desktopMotion').onclick=$('motionToggle').onclick=()=>{
     state.priorityMotion=state.priorityMotion===false;
     refreshMotionSetting();
     save();

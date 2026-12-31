@@ -2,6 +2,10 @@
 
 Organize projetos em colunas, acompanhe prazos e alterne entre quadro e lista. Cada quadro pode ter sua própria senha numérica. O aplicativo funciona em HTML, CSS e JavaScript sem compilação.
 
+## Usar no computador
+
+Abra **Aparência** no topo do quadro para trocar o tema, escolher a cor do app ou pausar as animações, mesmo com o menu lateral recolhido. Clique na nuvem para consultar a sincronização. Para mudar a cor de uma coluna, clique nos três pontos ao lado do nome dela.
+
 ## Usar no celular
 
 Toque no nome de uma etapa ou deslize o quadro para os lados. O botão **Nova tarefa** já abre o formulário na etapa visível.

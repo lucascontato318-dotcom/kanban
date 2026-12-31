@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/css/interface.css?v=compact-1">
 <link rel="stylesheet" href="assets/css/senha.css?v=compact-1">
 <link rel="stylesheet" href="assets/css/sync.css?v=compact-1">
-<link rel="stylesheet" href="assets/css/mobile.css?v=compact-1">
+<link rel="stylesheet" href="assets/css/mobile.css?v=desktop-1">
 </head>
 <body class="intro">
 <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -74,7 +74,21 @@
       <button class="icon" id="foldSide" aria-controls="sidebar" aria-expanded="true" aria-label="Recolher menu" title="Recolher menu"><span data-icon="panel"></span></button>
       <strong class="phone-brand">Flow</strong><div class="crumb"><span>Meu espaço</span><span class="separator"><span data-icon="arrow"></span></span><strong id="crumb"></strong></div>
     </div>
-    <div class="top-actions"><button type="button" id="saveDetails" aria-haspopup="dialog" aria-controls="syncDialog" title="Ver sincronização"><span class="save-state" id="saveStatus" role="status" aria-atomic="true"></span></button></div>
+    <div class="top-actions">
+      <button type="button" id="saveDetails" aria-haspopup="dialog" aria-controls="syncDialog" title="Ver sincronização"><span class="save-state" id="saveStatus" role="status" aria-atomic="true"></span></button>
+      <details id="desktopAppearance">
+        <summary><span data-icon="sliders"></span>Aparência</summary>
+        <div class="appearance-panel">
+          <div class="theme-options" role="group" aria-label="Tema">
+            <button type="button" data-theme="light"><span data-icon="sun"></span>Claro</button>
+            <button type="button" data-theme="dark"><span data-icon="moon"></span>Escuro</button>
+          </div>
+          <div class="palette-title"><span>Cor do app</span><strong id="accentName"></strong></div>
+          <div class="swatches" id="desktopPalette" role="group" aria-label="Cor do app"></div>
+          <button type="button" id="desktopMotion" role="switch" aria-checked="true"><span data-icon="sparkles"></span>Animações<span class="ios-switch" aria-hidden="true"></span></button>
+        </div>
+      </details>
+    </div>
   </header>
   <section class="hero">
     <div class="landscape" aria-hidden="true">
@@ -280,12 +294,12 @@
 </dialog>
 <script src="assets/js/motion.js?v=compact-1"></script>
 <script src="assets/js/ui.js?v=compact-1"></script>
-<script src="assets/js/priority-icons.js?v=compact-1"></script>
+<script src="assets/js/priority-icons.js?v=desktop-1"></script>
 <script src="assets/js/senha.js?v=compact-1"></script>
-<script src="assets/js/appearance.js?v=compact-1"></script>
-<script src="assets/js/app.js?v=compact-1"></script>
+<script src="assets/js/appearance.js?v=desktop-1"></script>
+<script src="assets/js/app.js?v=desktop-1"></script>
 <script src="assets/js/workspace.js?v=compact-1"></script>
-<script src="assets/js/prioridades.js?v=compact-1"></script>
+<script src="assets/js/prioridades.js?v=desktop-1"></script>
 <script src="assets/js/device.js?v=compact-1"></script>
 <script src="assets/js/sync.js?v=compact-1"></script>
 <script src="assets/js/mobile.js?v=compact-1"></script>

@@ -36,6 +36,7 @@ function refreshMotionSetting(){
     applyMotionPreference();
   }
   $('motionToggle').setAttribute('aria-checked',String(enabled));
+  $('desktopMotion').setAttribute('aria-checked',String(enabled));
 }
 function moveToTrash(board,task){
   if(isTrash(board,task))return;
