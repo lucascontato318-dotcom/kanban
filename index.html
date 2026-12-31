@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/css/interface.css?v=compact-1">
 <link rel="stylesheet" href="assets/css/senha.css?v=compact-1">
 <link rel="stylesheet" href="assets/css/sync.css?v=compact-1">
-<link rel="stylesheet" href="assets/css/mobile.css?v=desktop-1">
+<link rel="stylesheet" href="assets/css/mobile.css?v=settings-1">
 </head>
 <body class="intro">
 <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -55,17 +55,23 @@
   <g class="sky-cloud near"><path fill="url(#cotton)" d="M25 134q-3-12 12-13 3-17 18-15 7-12 21-6 8 3 10 14 13-1 15 9 13-1 15 11z"/></g>
   <g class="floating-stars" fill="var(--glint)"><path d="m44 43 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="m164 29 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path d="m134 118 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/></g>
 </svg></div>
-  <div class="side-bottom">
-    <button id="motionToggle" role="switch" aria-checked="true" title="Ativar ou pausar todas as animações"><span data-icon="sparkles"></span>Animações<span class="ios-switch" aria-hidden="true"></span></button>
-    <button id="syncButton"><span data-icon="saved"></span>Sincronizar<span id="syncBadge" aria-hidden="true"></span></button>
-    <button id="exportBtn"><span data-icon="download"></span>Exportar backup</button>
-    <button id="importBtn"><span data-icon="upload"></span>Importar backup</button>
-    <input type="file" id="importFile" accept="application/json,.json" hidden>
-    <button id="themeBtn"></button>
-    <div class="color-options"><span id="accentLabel">Cor do app</span>
+  <details class="side-bottom" id="sideSettings" open>
+    <summary><span data-icon="sliders"></span>Configurações<span data-icon="arrow"></span></summary>
+    <div id="settingsContent">
+      <div class="theme-options" role="group" aria-label="Tema">
+        <button type="button" data-theme="light"><span data-icon="sun"></span>Claro</button>
+        <button type="button" data-theme="dark"><span data-icon="moon"></span>Escuro</button>
+      </div>
+      <div class="palette-title"><span id="accentLabel">Cor do app</span><strong id="accentName"></strong></div>
       <div class="swatches" id="accentPalette" role="group" aria-labelledby="accentLabel"></div>
+      <button type="button" id="motionToggle" role="switch" aria-checked="true" title="Ativar ou pausar todas as animações"><span data-icon="sparkles"></span>Animações<span class="ios-switch" aria-hidden="true"></span></button>
+      <div class="data-actions">
+        <button type="button" id="syncButton"><span data-icon="saved"></span>Sincronizar<span id="syncBadge" aria-hidden="true"></span></button>
+        <button type="button" id="exportBtn"><span data-icon="download"></span>Exportar backup</button>
+        <button type="button" id="importBtn"><span data-icon="upload"></span>Importar backup</button>
+      </div>
     </div>
-  </div>
+  </details>
 </aside>
 <main class="main">
   <header class="top">
@@ -76,18 +82,7 @@
     </div>
     <div class="top-actions">
       <button type="button" id="saveDetails" aria-haspopup="dialog" aria-controls="syncDialog" title="Ver sincronização"><span class="save-state" id="saveStatus" role="status" aria-atomic="true"></span></button>
-      <details id="desktopAppearance">
-        <summary><span data-icon="sliders"></span>Aparência</summary>
-        <div class="appearance-panel">
-          <div class="theme-options" role="group" aria-label="Tema">
-            <button type="button" data-theme="light"><span data-icon="sun"></span>Claro</button>
-            <button type="button" data-theme="dark"><span data-icon="moon"></span>Escuro</button>
-          </div>
-          <div class="palette-title"><span>Cor do app</span><strong id="accentName"></strong></div>
-          <div class="swatches" id="desktopPalette" role="group" aria-label="Cor do app"></div>
-          <button type="button" id="desktopMotion" role="switch" aria-checked="true"><span data-icon="sparkles"></span>Animações<span class="ios-switch" aria-hidden="true"></span></button>
-        </div>
-      </details>
+      <button type="button" id="openSettings" aria-haspopup="dialog" aria-controls="settingsDialog"><span data-icon="sliders"></span>Configurações</button>
     </div>
   </header>
   <section class="hero">
@@ -265,6 +260,13 @@
   <g class="dust-puff" fill="var(--dust)"><circle cx="175" cy="147" r="5"/><circle cx="181" cy="141" r="7"/><circle cx="190" cy="145" r="5"/><circle cx="199" cy="137" r="2.6"/><circle cx="183" cy="130" r="2"/></g>
   <g class="clean-spark" fill="#ffbd56"><path d="m189 94 2.8 9 8 3-8 3-2.8 9-3-9-8-3 8-3Z"/><path d="m206 72 2 6 5 2-5 2-2 6-2-6-6-2 6-2Z"/></g>
 </svg></template>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<dialog id="settingsDialog" class="modal" aria-labelledby="settingsHeading">
+  <div class="modal-head">
+    <h2 id="settingsHeading">Configurações</h2>
+    <button type="button" class="icon" data-close="settingsDialog" aria-label="Fechar"><span data-icon="close"></span></button>
+  </div>
+</dialog>
 <dialog id="syncDialog" class="modal" aria-labelledby="syncHeading">
   <form id="syncForm" autocomplete="off">
     <div class="modal-head"><h2 id="syncHeading">Sincronizar</h2><button type="button" class="icon" data-close="syncDialog" aria-label="Fechar"></button></div>
@@ -293,13 +295,13 @@
   </form>
 </dialog>
 <script src="assets/js/motion.js?v=compact-1"></script>
-<script src="assets/js/ui.js?v=compact-1"></script>
-<script src="assets/js/priority-icons.js?v=desktop-1"></script>
+<script src="assets/js/ui.js?v=settings-1"></script>
+<script src="assets/js/priority-icons.js?v=settings-1"></script>
 <script src="assets/js/senha.js?v=compact-1"></script>
-<script src="assets/js/appearance.js?v=desktop-1"></script>
-<script src="assets/js/app.js?v=desktop-1"></script>
+<script src="assets/js/appearance.js?v=settings-1"></script>
+<script src="assets/js/app.js?v=settings-1"></script>
 <script src="assets/js/workspace.js?v=compact-1"></script>
-<script src="assets/js/prioridades.js?v=desktop-1"></script>
+<script src="assets/js/prioridades.js?v=settings-1"></script>
 <script src="assets/js/device.js?v=compact-1"></script>
 <script src="assets/js/sync.js?v=compact-1"></script>
 <script src="assets/js/mobile.js?v=compact-1"></script>

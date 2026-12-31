@@ -82,7 +82,6 @@ function render(){
   const b=current();
   document.body.classList.toggle('dark',state.theme==='dark');
   document.querySelector('meta[name="theme-color"]').content=state.theme==='dark'?'#0c121f':'#f5f7fc';
-  $('themeBtn').innerHTML=icon(state.theme==='dark'?'sun':'moon')+(state.theme==='dark'?'Tema claro':'Tema escuro');
   $('projects').innerHTML=state.boards.map(x=>`<button data-project="${esc(x.id)}" class="${scope==='board'&&x.id===b.id?'active':''}" ${scope==='board'&&x.id===b.id?'aria-current="page"':''}><span class="nav-label">${icon(x.vault?(x.id===b.id&&!b.vault?'unlocked':'lock'):'board')}<span>${esc(x.name)}</span></span>${privacy.opened(x).vault?'<span class="nav-count" aria-label="Bloqueado">•••</span>':'<span class="nav-count">'+activeTasks(privacy.opened(x)).length+'</span>'}</button>`).join('');
   $('totalSide').textContent=all().length;
   for(const [id,s] of [['allTasks','all'],['todayTasks','today'],['lateTasks','late']])$(id).classList.toggle('active',scope===s);

@@ -41,7 +41,6 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .sidebar-add{color:var(--muted);margin-top:4px}
 .side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;gap:1px}
 .side-bottom button{min-height:40px}
-#themeBtn{margin-top:8px;background:var(--panel);border:1px solid var(--line)}
 .main{min-width:0;padding:0 var(--gutter) 30px}
 .top,.top-leading,.top-actions,.crumb,.save-state{display:flex;align-items:center;min-width:0}
 .top{justify-content:space-between;height:72px;gap:16px}
