@@ -100,22 +100,13 @@ button.icon{border-radius:50%}
 .side{background:color-mix(in srgb,var(--sidebar) 85%,transparent);backdrop-filter:blur(30px) saturate(1.25);border-right:1px solid var(--line);gap:clamp(18px,3vh,34px);padding-bottom:max(17px,env(safe-area-inset-bottom))}
 .side>*:not(.sky-trip){flex:none}
 .brand{padding-top:18px;letter-spacing:-1.3px;font-weight:730}
-.logo{background:linear-gradient(150deg,#68caff -15%,#1484ff 48%,#1550d2);border-radius:11px;box-shadow:inset 0 1px 2px #ffffff80,0 4px 10px #1769eb25}
-.logo i{box-shadow:0 1px 2px #2774ce5c;transform-origin:50% 0}
-.brand:hover .logo i{animation:logo-pop .72s var(--bounce)}
-.brand:hover .logo i:nth-child(2){animation-delay:.09s}
-.brand:hover .logo i:last-child{animation-delay:.18s}
-@keyframes logo-pop{40%{transform:scaleY(.48)}75%{transform:scaleY(1.1)}}
 .section-label{font-size:.75rem;letter-spacing:.08em;font-weight:620;margin:0 12px 8px}
-.nav button,.sidebar-add,.side-bottom button{border-radius:14px;min-height:42px}
+.nav button,.sidebar-add{border-radius:14px;min-height:42px}
 .nav button.active{background:linear-gradient(120deg,var(--soft),color-mix(in srgb,var(--soft) 73%,var(--panel)));box-shadow:inset 0 0 0 1px #538cff0e}
 .nav-count{font-weight:550;min-width:20px;text-align:center}
 .active .nav-count{background:color-mix(in srgb,var(--accent) 11%,transparent);padding:2px 6px;border-radius:20px}
-.side-bottom{margin-top:auto;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--depth)}
-.side-bottom button{font-size:.875rem;font-weight:500;padding-inline:10px;gap:9px;min-height:41px}
-.side-bottom .svg-icon{width:17px;height:17px;color:var(--accent)}
-.nav button .svg-icon,.sidebar-add .svg-icon,.side-bottom button .svg-icon{transition:transform .42s var(--bounce)}
-.nav button:hover .svg-icon,.side-bottom button:hover .svg-icon{transform:translateY(-1px) scale(1.13)}
+.nav button .svg-icon,.sidebar-add .svg-icon{transition:transform .42s var(--bounce)}
+.nav button:hover .svg-icon{transform:translateY(-1px) scale(1.13)}
 .sidebar-add:hover .svg-icon{transform:rotate(90deg)}
 .top{height:68px}.top-leading{gap:13px;margin-left:0}
 #foldSide,#menuBtn{height:35px;width:35px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line),0 2px 6px #00112205}
@@ -213,14 +204,14 @@ button.icon{border-radius:50%}
 .modal-footer button.danger{padding-inline:6px}
 .toast{background:var(--glass);backdrop-filter:blur(30px);color:var(--ink);border:1px solid var(--line);box-shadow:var(--depth),0 9px 26px #07162d18;font-weight:550}
 @media(max-width:1330px){
- .side-bottom button{padding-inline:9px;font-size:.875rem}.column{padding:0 9px 12px}.column-head{padding-inline:1px}.task{padding:13px 12px}.tag{padding:4px 7px}
+ .column{padding:0 9px 12px}.column-head{padding-inline:1px}.task{padding:13px 12px}.tag{padding:4px 7px}
  .task-controls .icon{width:29px}.view-switch button{min-width:78px;padding:0 10px}
 }
 @media(max-width:1100px){.view-switch button{min-width:76px;padding-inline:9px;gap:6px}#newTask{padding-inline:13px}.top{height:61px}}
 @media(max-width:900px){
  .side.open{background:color-mix(in srgb,var(--sidebar) 94%,transparent);animation:drawer .35s var(--ease);padding:0 16px 18px;gap:20px;max-width:85vw;width:286px;border-radius:0 26px 26px 0}
- .side.open .sky-trip{flex-basis:140px}.side-bottom button{padding-inline:12px}
- .side.open .brand{padding-top:19px}.side.open .side-bottom{margin-top:auto}
+ .side.open .sky-trip{flex-basis:140px}
+ .side.open .brand{padding-top:19px}
  .task{padding:15px}
 }
 @keyframes drawer{from{opacity:.7;transform:translateX(-100%)}to{opacity:1;transform:translateX(0)}}
@@ -251,7 +242,7 @@ button.icon{border-radius:50%}
 }
 @keyframes slide-form{from{transform:translateY(90%)}to{transform:translateY(0)}}
 @media(max-width:380px){.view-switch button{min-width:65px;padding:0 7px;font-size:.8125rem}.view-switch{padding:3px}.tools #newTask{padding-inline:10px}.search-wrap input{font-size:.8125rem}.hero{padding:20px 15px}.hero-title h1{font-size:1.625rem}}
-@media(max-height:710px){.side{gap:15px}.side .brand{padding-top:12px}.side-bottom button,.nav button,.sidebar-add{min-height:38px;padding-block:8px}.sky-trip{min-height:85px;max-height:99px}}
+@media(max-height:710px){.side{gap:15px}.side .brand{padding-top:12px}.nav button,.sidebar-add{min-height:38px;padding-block:8px}.sky-trip{min-height:85px;max-height:99px}}
 @media(prefers-reduced-motion:reduce){.task:hover,.quick-check:hover,.card-options:hover,button:active:not(:disabled){transform:none}.dust-puff,.clean-spark{opacity:0}}
 .priority-still *,.priority-still *::before,.priority-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .priority-still .dust-puff,.priority-still .clean-spark{opacity:0}
@@ -271,4 +262,5 @@ button.icon{border-radius:50%}
 .dino-tone-0 svg,.dino-tone-2 svg{transform:scaleX(-1)}
 .dino-tone-3 [fill="#ffa348"]{fill:#ffcb62}
 @media(max-width:460px){.horizon{right:calc((100% - 730px)*.082)}.hero-title{gap:8px}.hero-copy{max-width:86%}}
-
+.flow-mark{flex:none;filter:drop-shadow(0 2px 3px #1645c022);transition:transform .35s var(--bounce)}
+.brand:hover .flow-mark{transform:rotate(-6deg) scale(1.06)}
