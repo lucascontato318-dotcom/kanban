@@ -46,6 +46,7 @@ const privacy = (() => {
   const allowTransfer = id => !session || session.board.id===id ||
     confirm('O quadro de destino não tem senha. Continuar e deixar essa tarefa visível?');
   function conflict() {
+    saveFeedback.local('conflict');
     if($('tabConflict').open)return;
     for(const id of ['taskDialog','nameDialog','cardMenu'])$(id).close();
     discard();
@@ -60,11 +61,11 @@ const privacy = (() => {
         localStorage.setItem(KEY,next);
         queueMicrotask(()=>window.dispatchEvent(new Event('flow-saved')));
       }
+      saveFeedback.local('local',next!==lastStored);
       lastStored=next;
-      $('saveStatus').innerHTML=icon('saved')+'Salvo neste navegador';
       return true;
     }catch{
-      $('saveStatus').textContent='Não foi possível salvar';
+      saveFeedback.local('failed');
       notify('Armazenamento indisponível. Exporte um backup.');
       return false;
     }
@@ -72,7 +73,7 @@ const privacy = (() => {
   function save(){
     if(!session)return write(state);
     const active=session, token=++revision;
-    $('saveStatus').textContent='Salvando…';
+    saveFeedback.local('writing');
     pending=vault.encrypt(active.board.id,active.board,active.secret).then(block=>{
       if(token!==revision)return;
       active.record.vault=block;
@@ -81,7 +82,7 @@ const privacy = (() => {
     }).catch(()=>{
       if(token===revision){
         failed=true;
-        $('saveStatus').textContent='Falha ao proteger alterações';
+        saveFeedback.local('protect');
         notify('O quadro não foi salvo. Tente novamente antes de sair.');
       }
     }).finally(()=>{if(token===revision)pending=null;});

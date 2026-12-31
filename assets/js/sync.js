@@ -33,7 +33,9 @@
     },delay);
   }
 
-  function status(message, type='idle') {
+  function status(message, type='idle', phase) {
+    const display=phase || ({idle:'local',ok:'ok',wait:'waiting',error:'error'})[type];
+    saveFeedback.cloud(display);
     info.textContent = message;
     $('syncBadge').dataset.status = type;
     $('syncButton').title = message;
@@ -41,10 +43,13 @@
   }
   function controls() {
     $('syncSetup').hidden = !!token;
+    $('syncPolicy').hidden = !!base && !choice;
     $('syncStop').hidden = !token && !storageError;
     $('syncDevice').hidden = !token && !storageError;
+    $('syncDevice').dataset.remembered=String(!!deviceId && !storageError);
     $('syncDevice').textContent = storageError ? 'O armazenamento local falhou. Use Desconectar para limpar o acesso ou confira os dados do site.' :
-      deviceId ? 'Conexão salva neste navegador. Desconectar remove o acesso salvo.' : 'Conexão válida somente nesta aba.';
+      deviceId ? 'Conexão salva neste navegador. Desconectar remove o acesso salvo.' :
+      connecting ? (busy ? 'Validando a conexão…' : 'Conexão ainda não confirmada.') : 'Conexão válida somente nesta aba.';
     $('rememberDevice').disabled=busy;
     $('syncNow').textContent = token ? 'Verificar agora' : 'Conectar';
     $('syncChoices').hidden = !choice;
@@ -158,7 +163,7 @@
     choice=true;
     const count=data=>data.boards.length===1?'1 quadro':data.boards.length+' quadros';
     $('syncCount').textContent='Neste dispositivo, '+count(local())+'. No GitHub, '+(remote.data?count(remote.data):'nenhum quadro')+'.';
-    status(remote.data?'As versões são diferentes. Exporte um backup e escolha qual manter.':'Nenhum dado no GitHub. Confirme o primeiro envio no dispositivo que contém seus quadros.','wait');
+    status(remote.data?'As versões são diferentes. Exporte um backup e escolha qual manter.':'Nenhum dado no GitHub. Confirme o primeiro envio no dispositivo que contém seus quadros.','wait',remote.data?'choose':'first');
     if(!dialog.open)notify('Abra Sincronizar para escolher a versão dos quadros.');
   }
   async function accept(data,sha) {
@@ -166,7 +171,11 @@
     base={sha,text:snapshot(data)};
     choice=false;
     remote=null;
-    status('Sincronizado às '+new Date().toLocaleTimeString('pt-BR')+'.','ok');
+    if(snapshot(state)===base.text){
+      status('Sincronizado às '+new Date().toLocaleTimeString('pt-BR')+'.','ok');
+    }else{
+      status('Há alterações mais recentes neste dispositivo.','wait','pending');
+    }
     if(deviceId && changed){
       try { await device.checkpoint(deviceId,base); }
       catch { storageError=true; }
@@ -213,7 +222,9 @@
     const started=revision;
     busy=true; paused=false;
     controls();
-    status(useReceived?'Aplicando a cópia recebida…':'Verificando o repositório privado…','wait');
+    // A routine poll should not flash the indicator on every idle device.
+    const silent=action==='check' && base && !dialog.open && $('syncBadge').dataset.status==='ok';
+    if(!silent)status(useReceived?'Aplicando a cópia recebida…':'Verificando o repositório privado…','wait','checking');
     try{
       if(!await privacy.ready())throw Error('Há uma alteração pendente. Salve o quadro antes de continuar.');
       // The user selected the exact version shown in the dialog. Use its SHA as
@@ -270,6 +281,11 @@
   }
   function schedule() {
     if(!token||choice||paused)return;
+    if(base && snapshot(state)===base.text){
+      if(!busy && !retryTimer && $('syncBadge').dataset.status==='ok')saveFeedback.cloud('ok');
+      return;
+    }
+    if(!busy)status('Alterações salvas neste navegador. Envio pendente.','wait','pending');
     clearTimeout(debounce);
     debounce=setTimeout(()=>sync(),1600);
   }
@@ -324,6 +340,7 @@
       if(!saved)return;
       deviceId=saved.session;
       token=saved.token;
+      saveFeedback.cloud('checking');
       connecting=true;
       if(saved.checkpoint){
         const here=snapshot(local());

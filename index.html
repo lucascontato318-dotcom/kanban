@@ -9,12 +9,12 @@
 <meta name="description" content="Flow. Um espaço tranquilo para organizar ideias e acompanhar seus projetos.">
 <title>Flow — Seu espaço de foco</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230071e3'/%3E%3Cpath d='M12 16v13M20 11v18M28 20v9' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/styles.css">
-<link rel="stylesheet" href="assets/css/prioridades.css">
-<link rel="stylesheet" href="assets/css/interface.css">
-<link rel="stylesheet" href="assets/css/senha.css">
-<link rel="stylesheet" href="assets/css/sync.css">
-<link rel="stylesheet" href="assets/css/mobile.css?v=mobile-1">
+<link rel="stylesheet" href="assets/css/styles.css?v=compact-1">
+<link rel="stylesheet" href="assets/css/prioridades.css?v=compact-1">
+<link rel="stylesheet" href="assets/css/interface.css?v=compact-1">
+<link rel="stylesheet" href="assets/css/senha.css?v=compact-1">
+<link rel="stylesheet" href="assets/css/sync.css?v=compact-1">
+<link rel="stylesheet" href="assets/css/mobile.css?v=compact-1">
 </head>
 <body class="intro">
 <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -62,6 +62,9 @@
     <button id="importBtn"><span data-icon="upload"></span>Importar backup</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
     <button id="themeBtn"></button>
+    <div class="color-options"><span id="accentLabel">Cor do app</span>
+      <div class="swatches" id="accentPalette" role="group" aria-labelledby="accentLabel"></div>
+    </div>
   </div>
 </aside>
 <main class="main">
@@ -69,9 +72,9 @@
     <div class="top-leading">
       <button class="mobile-toggle icon" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
       <button class="icon" id="foldSide" aria-controls="sidebar" aria-expanded="true" aria-label="Recolher menu" title="Recolher menu"><span data-icon="panel"></span></button>
-      <div class="crumb"><span>Meu espaço</span><span class="separator"><span data-icon="arrow"></span></span><strong id="crumb"></strong></div>
+      <strong class="phone-brand">Flow</strong><div class="crumb"><span>Meu espaço</span><span class="separator"><span data-icon="arrow"></span></span><strong id="crumb"></strong></div>
     </div>
-    <div class="top-actions"><span class="save-state" id="saveStatus" role="status">Salvo neste navegador</span><span class="avatar" aria-label="Espaço pessoal">EU</span></div>
+    <div class="top-actions"><button type="button" id="saveDetails" aria-haspopup="dialog" aria-controls="syncDialog" title="Ver sincronização"><span class="save-state" id="saveStatus" role="status" aria-atomic="true"></span></button></div>
   </header>
   <section class="hero">
     <div class="landscape" aria-hidden="true">
@@ -132,9 +135,9 @@
     </form>
   </section>
   <div class="toolbar">
-    <div class="view-switch" role="group" aria-label="Visualização"><span class="selection-pill" aria-hidden="true"></span><button id="kanbanView" class="active" aria-pressed="true"><span data-icon="board"></span>Quadro</button><button id="listView" aria-pressed="false"><span data-icon="list"></span>Lista</button></div>
+    <div class="view-switch" role="group" aria-label="Visualização"><span class="selection-pill" aria-hidden="true"></span><button id="kanbanView" aria-label="Quadro" title="Quadro" class="active" aria-pressed="true"><span data-icon="board"></span>Quadro</button><button id="listView" aria-label="Lista" title="Lista" aria-pressed="false"><span data-icon="list"></span>Lista</button></div>
     <div class="tools">
-      <label class="search-wrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar tarefas" aria-label="Buscar tarefa" autocomplete="off"><kbd>/</kbd></label>
+      <label class="search-wrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar" aria-label="Buscar tarefa" autocomplete="off"><kbd>/</kbd></label>
       <div class="filter-wrap">
         <button id="filterToggle" aria-label="Filtros" aria-expanded="false" aria-controls="filterPane"><span data-icon="sliders"></span><span>Filtros</span><b id="filterCount" hidden></b></button>
         <section id="filterPane" class="hidden" aria-label="Filtros do quadro">
@@ -144,7 +147,7 @@
           <button id="clearFilters"><span data-icon="reset"></span>Limpar filtros e busca</button>
         </section>
       </div>
-      <button class="primary" id="newTask"><span data-icon="plus"></span>Nova tarefa</button>
+      <button class="primary" id="newTask" aria-label="Nova tarefa" title="Nova tarefa"><span data-icon="plus"></span>Nova tarefa</button>
     </div>
   </div>
   <p id="privateHint" hidden>Os quadros protegidos ficam fora da visão geral. Abra cada um em Meus quadros.</p>
@@ -178,7 +181,7 @@
   </div>
   <p role="alert" id="pinError" class="pin-error"></p>
 </section>
-<div id="columnOptions" class="hidden"><div class="field"><label for="colColor">Cor</label><input id="colColor" type="color"></div><label class="motion-row"><span>Marcar tarefas como concluídas</span><input id="colDone" type="checkbox" role="switch"><span class="ios-switch" aria-hidden="true"></span></label></div><div class="modal-footer"><button type="button" id="deleteEntity" class="danger hidden">Excluir</button><button type="button" data-close="nameDialog">Cancelar</button><button type="submit" class="primary">Salvar</button></div></form></dialog><div id="toast" class="toast hidden" role="status"></div>
+<div id="columnOptions" class="hidden"><div class="field"><label for="colColor">Cor da coluna</label><div class="swatches" id="columnPalette" role="group" aria-label="Cores da coluna"></div><input id="colColor" aria-label="Cor personalizada" type="color"></div><label class="motion-row"><span>Marcar tarefas como concluídas</span><input id="colDone" type="checkbox" role="switch"><span class="ios-switch" aria-hidden="true"></span></label></div><div class="modal-footer"><button type="button" id="deleteEntity" class="danger hidden">Excluir</button><button type="button" data-close="nameDialog">Cancelar</button><button type="submit" class="primary">Salvar</button></div></form></dialog><div id="toast" class="toast hidden" role="status"></div>
 
 <dialog id="cardMenu" aria-labelledby="cardMenuTitle">
   <div class="sheet-body">
@@ -275,15 +278,16 @@
     </div>
   </form>
 </dialog>
-<script src="assets/js/motion.js?v=20261230-1"></script>
-<script src="assets/js/ui.js?v=mobile-1"></script>
-<script src="assets/js/priority-icons.js?v=20261230-1"></script>
-<script src="assets/js/senha.js?v=20261230-1"></script>
-<script src="assets/js/app.js?v=20261230-1"></script>
-<script src="assets/js/workspace.js?v=20261230-1"></script>
-<script src="assets/js/prioridades.js?v=20261230-1"></script>
-<script src="assets/js/device.js?v=20261230-1"></script>
-<script src="assets/js/sync.js?v=mobile-1"></script>
-<script src="assets/js/mobile.js?v=mobile-1"></script>
+<script src="assets/js/motion.js?v=compact-1"></script>
+<script src="assets/js/ui.js?v=compact-1"></script>
+<script src="assets/js/priority-icons.js?v=compact-1"></script>
+<script src="assets/js/senha.js?v=compact-1"></script>
+<script src="assets/js/appearance.js?v=compact-1"></script>
+<script src="assets/js/app.js?v=compact-1"></script>
+<script src="assets/js/workspace.js?v=compact-1"></script>
+<script src="assets/js/prioridades.js?v=compact-1"></script>
+<script src="assets/js/device.js?v=compact-1"></script>
+<script src="assets/js/sync.js?v=compact-1"></script>
+<script src="assets/js/mobile.js?v=compact-1"></script>
 </body>
 </html>

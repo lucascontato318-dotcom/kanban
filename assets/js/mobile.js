@@ -9,7 +9,7 @@
     if (!col) return;
     lanes.scrollTo({
       left: col.offsetLeft - lanes.firstElementChild.offsetLeft,
-      behavior: reduceMotion.matches ? 'instant' : 'smooth'
+      behavior: state.priorityMotion===false || reduceMotion.matches ? 'instant' : 'smooth'
     });
   }
 
@@ -25,7 +25,13 @@
     if (!board.querySelector(".lanes")) sizeObserver?.disconnect();
     cancel();
     const lanes = board.querySelector('.lanes');
-    if (!lanes || lanes.previousElementSibling?.classList.contains('stages')) return;
+    if (!lanes || lanes.previousElementSibling?.classList.contains('stage-row')) return;
+    const strip = document.createElement('div');
+    strip.className = 'stage-row';
+    const edit = document.createElement('button');
+    edit.type='button';
+    edit.className='icon stage-edit';
+    edit.innerHTML=icon('more');
     const stages = document.createElement('nav');
     stages.className = 'stages';
     stages.ariaLabel = 'Etapas do quadro';
@@ -34,12 +40,28 @@
       const tab = document.createElement('button');
       tab.dataset.id = col.dataset.column;
       tab.type = 'button';
-      tab.textContent = col.getAttribute('aria-label');
+      const title=col.getAttribute('aria-label');
+      const short=new Map([['Em andamento','Fazendo'],['Em revisão','Revisão'],['Concluído','Feito']]).get(title);
+      if(short){
+        const full=document.createElement('span');
+        full.className='full-title';
+        full.textContent=title;
+        const brief=document.createElement('span');
+        brief.className='short-title';
+        brief.textContent=short;
+        tab.append(full,brief);
+        tab.title=title;
+      }else tab.textContent=title;
+      const count = document.createElement('span');
+      count.className='stage-count';
+      count.textContent = col.querySelector('.count').textContent;
+      tab.append(count);
       tab.style.setProperty('--tone', col.querySelector('.status-symbol').style.color);
       tab.onclick = () => go(lanes, i);
       stages.append(tab);
     });
-    lanes.before(stages);
+    strip.append(stages,edit);
+    lanes.before(strip);
     if (board.querySelector('.lanes') !== lanes) return;
     let selected = -1;
     function mark() {
@@ -48,9 +70,11 @@
       if (!compact.matches || selected === n || !cols[n]) return;
       selected = n;
       const active = stages.children[n];
+      edit.dataset.editColumn=active.dataset.id;
+      edit.setAttribute('aria-label','Editar coluna '+cols[n].getAttribute('aria-label'));
       for (const t of stages.children) t.setAttribute('aria-current', String(t === active));
       stages.scrollTo({left: active.offsetLeft + (active.offsetWidth - stages.clientWidth)/2,
-        behavior: reduceMotion.matches ? 'instant' : 'smooth'});
+        behavior: state.priorityMotion===false || reduceMotion.matches ? 'instant' : 'smooth'});
     }
     lanes.addEventListener('scroll', mark, {passive:true});
     sizeObserver?.disconnect();
