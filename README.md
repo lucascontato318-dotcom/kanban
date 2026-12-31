@@ -8,6 +8,12 @@ Toque no nome de uma etapa ou deslize o quadro para os lados. O botão **Nova ta
 
 Para mover um cartão, segure-o até ele se levantar. Leve-o até a borda direita ou esquerda e mantenha o dedo ali para percorrer as colunas. Quando o nome da etapa desejada aparecer no cartão, solte. Você também pode abrir a tarefa e mudar o campo **Status** pelo formulário.
 
+No celular, toque nos três pontos ao lado das etapas para editar a coluna visível. No menu lateral, em **Cor do app**, escolha azul, rosa, roxo, verde ou vermelho. A escolha vale para os temas claro e escuro.
+
+## Onde estão meus dados?
+
+Toque na nuvem no topo para abrir a sincronização. **Salvo neste navegador** indica uma cópia local. **Envio pendente** aparece enquanto a alteração aguarda envio. **Salvo no GitHub** indica que o app confirmou a mesma versão dos quadros no repositório privado. Salvar a conexão com o token dispensa digitá-lo de novo nesse navegador. O primeiro envio dos dados ainda exige sua confirmação.
+
 ## Publicar no GitHub Pages
 
 Em **Settings → Pages**, selecione **Deploy from a branch**. Escolha a branch `main`, a pasta `/ (root)` e clique em **Save**. O arquivo de entrada é `index.html`.

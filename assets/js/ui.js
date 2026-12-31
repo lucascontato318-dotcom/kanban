@@ -67,10 +67,10 @@ function card(b,t){
   const toggleAvailable=!inTrash&&b.columns.some(c=>!c.trash&&c.done!==completed);
   const initials=(t.person||'').split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase();
   return `<article class="task ${completed?'finished':''}" draggable="true" tabindex="0" role="group" data-task="${esc(t.id)}" data-b="${esc(b.id)}" aria-label="Editar ${esc(t.title)}">
-    <div class="task-top"><span class="tag" data-tone="${tone}">${esc(t.tag||'Geral')}</span><div class="task-controls">${toggleAvailable?`<button type="button" class="quick-check icon" data-complete="${esc(t.id)}" title="${completed?'Reabrir':'Concluir'} tarefa" aria-label="${completed?'Reabrir':'Concluir'} ${esc(t.title)}">${icon(completed?'complete':'pending')}</button>`:''}${inTrash?'':actionButton(t)}</div></div>
+    <div class="task-top"><span class="tag${t.tag?'':' untagged'}" data-tone="${tone}">${esc(t.tag||'Geral')}</span><div class="task-controls">${toggleAvailable?`<button type="button" class="quick-check icon" data-complete="${esc(t.id)}" title="${completed?'Reabrir':'Concluir'} tarefa" aria-label="${completed?'Reabrir':'Concluir'} ${esc(t.title)}">${icon(completed?'complete':'pending')}</button>`:''}${inTrash?'':actionButton(t)}</div></div>
     <h3><button class="open-card" type="button">${esc(t.title)}</button></h3>${t.desc?`<p class="desc">${esc(t.desc)}</p>`:''}
     ${t.checklist.length?`<div class="task-check-progress" aria-label="${checked} de ${t.checklist.length} subtarefas concluídas"><i style="width:${checked/t.checklist.length*100}%"></i></div>`:''}
-    <div class="task-bottom">${priorityBadge(t)}<div class="meta">${t.checklist.length?`<span class="meta-item">${icon('checklist')}${checked}/${t.checklist.length}</span>`:''}${t.due?`<span class="meta-item ${overdue(b,t)?'late':''}" title="${dateLabel(t.due)}">${icon('calendar')}${shortDate(t.due)}</span>`:`<span class="meta-item">${icon('calendar')}Sem prazo</span>`}</div></div>
+    <div class="task-bottom">${priorityBadge(t)}<div class="meta">${t.checklist.length?`<span class="meta-item">${icon('checklist')}${checked}/${t.checklist.length}</span>`:''}${t.due?`<span class="meta-item ${overdue(b,t)?'late':''}" title="${dateLabel(t.due)}">${icon('calendar')}${shortDate(t.due)}</span>`:`<span class="meta-item undated">${icon('calendar')}Sem prazo</span>`}</div></div>
     ${t.person?`<div class="person"><span class="person-avatar" aria-hidden="true">${esc(initials)}</span>${esc(t.person)}</div>`:''}
     ${inTrash?`<div class="trash-actions"><button data-restore="${esc(t.id)}">Restaurar</button><button class="danger" data-purge="${esc(t.id)}">Excluir</button></div>`:''}
   </article>`;
@@ -78,6 +78,7 @@ function card(b,t){
 
 function render(){
   refreshMotionSetting();
+  appearance.render();
   const b=current();
   document.body.classList.toggle('dark',state.theme==='dark');
   document.querySelector('meta[name="theme-color"]').content=state.theme==='dark'?'#0c121f':'#f5f7fc';
