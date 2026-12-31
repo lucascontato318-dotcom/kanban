@@ -66,11 +66,35 @@ const appearance=(()=>{
     for(const btn of group.children)btn.setAttribute('aria-pressed',String(btn.dataset.tone===selected));
   }
   function markColumn(){mark(column,picker.value.toLowerCase());}
-  populate(palette,colors,id=>{
+  const desktop=document.getElementById('desktopAppearance');
+  const desktopPalette=document.getElementById('desktopPalette');
+  const themes=desktop.querySelectorAll('[data-theme]');
+  function setTheme(theme){
+    if(state.theme===theme)return;
+    state.theme=theme;
+    commit();
+  }
+  for(const button of themes)button.onclick=()=>setTheme(button.dataset.theme);
+  document.getElementById('themeBtn').onclick=()=>setTheme(state.theme==='dark'?'light':'dark');
+  function dismiss(event){
+    if(desktop.open&&!desktop.contains(event.target))desktop.open=false;
+  }
+  document.addEventListener('click',dismiss);
+  document.addEventListener('focusin',dismiss);
+  desktop.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+      desktop.open=false;
+      desktop.querySelector('summary').focus();
+    }
+  });
+  matchMedia('(min-width:736px)').addEventListener('change',()=>{desktop.open=false;});
+  function setAccent(id){
     if((state.accent||'blue')===id)return;
     state.accent=id;
     commit();
-  });
+  }
+  populate(palette,colors,setAccent);
+  populate(desktopPalette,colors,setAccent);
   const extras=[['gold','Âmbar','#d18b19'],['gray','Cinza','#778397']];
   populate(column,colors.concat(extras).map(([,name,c])=>[c,name,c]),tone=>{
     picker.value=tone;
@@ -80,8 +104,13 @@ const appearance=(()=>{
   return {
     markColumn,
     render(){
-      const [id,,base,light]=colors.find(c=>c[0]===state.accent)||colors[0];
+      const [id,label,base,light]=colors.find(c=>c[0]===state.accent)||colors[0];
       mark(palette,id);
+      mark(desktopPalette,id);
+      document.getElementById('accentName').textContent=label;
+      for(const button of themes){
+        button.setAttribute('aria-pressed',String(button.dataset.theme===(state.theme==='dark'?'dark':'light')));
+      }
       document.body.style.setProperty('--action',base);
       document.body.style.setProperty('--accent',state.theme==='dark'?light:base);
     }

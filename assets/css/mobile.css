@@ -42,8 +42,52 @@ button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--action) 8
 .swatches button:hover:before{transform:scale(1.1)}
 #columnPalette{max-width:320px;margin:0 0 6px}
 #colColor{height:34px;cursor:pointer;padding:3px}
-.stage-row,.phone-brand{display:none}
+.stage-row,.phone-brand,#desktopAppearance{display:none}
+.side-bottom .swatches button:hover .svg-icon{transform:translate(-50%,-50%)}
 @media(min-width:736px){
+ #desktopAppearance{display:block;position:relative;z-index:40}
+ #desktopAppearance summary{
+   cursor:pointer;display:flex;align-items:center;gap:7px;list-style:none;font-size:.84rem;
+   color:var(--secondary);font-weight:550;border:1px solid var(--line);background:var(--surface);
+   border-radius:11px;padding:8px 12px;user-select:none
+ }
+ #desktopAppearance summary::-webkit-details-marker{display:none}
+ #desktopAppearance summary svg,.main .view-switch .active{color:var(--accent)}
+ #desktopAppearance summary:hover,#desktopAppearance[open] summary{background:var(--soft);color:var(--accent)}
+ #desktopAppearance summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ .appearance-panel{
+   position:absolute;top:calc(100% + 8px);right:0;width:272px;padding:14px;
+   background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;
+   box-shadow:0 8px 36px #08162924,0 1px 5px #0816290d;
+   max-height:calc(100dvh - 70px);overflow:auto;animation:confirm-label .18s ease-out
+ }
+ .theme-options{display:flex;background:var(--bg);padding:3px;border-radius:12px}
+ .theme-options button{flex:1;min-height:35px;font-size:.85rem;border:none;border-radius:9px;background:none;color:var(--secondary)}
+ .theme-options [aria-pressed=true]{background:var(--panel);box-shadow:0 1px 5px #08162921;color:var(--accent)}
+ .palette-title{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 6px;font-size:.84rem;font-weight:550}
+ #accentName{color:var(--accent);font-size:.8rem}
+ #desktopMotion{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:13px 4px 1px;gap:8px;margin-top:9px;font-size:.85rem}
+ #desktopMotion .ios-switch{margin-left:auto}
+ #desktopMotion svg{color:var(--accent)}
+ #saveDetails{min-height:34px;padding-inline:8px;border-radius:10px}
+ #saveDetails:hover{background:var(--soft)}
+ #saveStatus[data-state=ok]{color:var(--success)}
+ .main .top-actions{gap:8px}
+ .main .top-leading{flex:1}
+ .main .top-leading>button{flex-shrink:0}
+ .main .task:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+ .main .add:hover{color:var(--accent);background:var(--soft)}
+ .main .column-controls button:hover{color:var(--accent)}
+ .main #stats #percentage{color:var(--accent)}
+ .main .listview tr[data-task]:hover td{background:var(--soft)}
+ @media(max-height:850px){
+   .side{gap:15px;padding-bottom:12px}
+   .side .brand{padding-top:12px;padding-bottom:2px}
+   .side .sky-trip{min-height:0;flex-basis:90px}
+   .side .nav button,.side .sidebar-add,.side .side-bottom>button{min-height:36px;padding-block:6px}
+   .side .section-label{margin-bottom:5px}
+ }
+
  .main .top{height:56px}
  .main .hero{min-height:clamp(134px,10vw,176px);border-radius:18px;padding-block:18px}
  .main .toolbar{min-height:68px}
