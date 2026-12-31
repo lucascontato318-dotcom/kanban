@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/css/senha.css?v=compact-1">
 <link rel="stylesheet" href="assets/css/sync.css?v=compact-1">
 <link rel="stylesheet" href="assets/css/mobile.css?v=dino-1">
+<link rel="stylesheet" href="assets/css/focus.css?v=dino-1">
 </head>
 <body class="intro">
 <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -56,34 +57,29 @@
   <g class="sky-cloud near"><path fill="url(#cotton)" d="M25 134q-3-12 12-13 3-17 18-15 7-12 21-6 8 3 10 14 13-1 15 9 13-1 15 11z"/></g>
   <g class="floating-stars" fill="var(--glint)"><path d="m44 43 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="m164 29 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path d="m134 118 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/></g>
 </svg></div>
-  <details class="side-bottom" id="sideSettings" open>
-    <summary><span data-icon="sliders"></span>Configurações<span data-icon="arrow"></span></summary>
-    <div id="settingsContent">
-      <div class="theme-options" role="group" aria-label="Tema">
-        <button type="button" data-theme="light"><span data-icon="sun"></span>Claro</button>
-        <button type="button" data-theme="dark"><span data-icon="moon"></span>Escuro</button>
-      </div>
-      <div class="palette-title"><span id="accentLabel">Cor do app</span><strong id="accentName"></strong></div>
-      <div class="swatches" id="accentPalette" role="group" aria-labelledby="accentLabel"></div>
-      <button type="button" id="motionToggle" role="switch" aria-checked="true" title="Ativar ou pausar todas as animações"><span data-icon="sparkles"></span>Animações<span class="ios-switch" aria-hidden="true"></span></button>
-      <div class="data-actions">
-        <button type="button" id="syncButton"><span data-icon="saved"></span>Sincronizar<span id="syncBadge" aria-hidden="true"></span></button>
-        <button type="button" id="exportBtn"><span data-icon="download"></span>Exportar backup</button>
-        <button type="button" id="importBtn"><span data-icon="upload"></span>Importar backup</button>
-      </div>
+  <section class="focus-card" id="focusCard" aria-label="Temporizador de foco">
+    <div class="focus-modes" role="group" aria-label="Modo do temporizador">
+      <button type="button" data-mode="focus" aria-pressed="true">Foco</button>
+      <button type="button" data-mode="rest" aria-pressed="false">Pausa</button>
     </div>
-  </details>
+    <div class="focus-row">
+      <span id="focusTime" role="timer" aria-label="Tempo restante">25:00</span>
+      <button type="button" id="focusReset" title="Reiniciar" aria-label="Reiniciar temporizador"><span data-icon="reset"></span></button>
+      <button type="button" id="focusStart" class="primary" aria-label="Iniciar temporizador"></button>
+    </div>
+    <span class="focus-track" aria-hidden="true"><i id="focusLevel"></i></span>
+  </section>
 </aside>
 <main class="main">
   <header class="top">
     <div class="top-leading">
       <button class="mobile-toggle icon" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
       <button class="icon" id="foldSide" aria-controls="sidebar" aria-expanded="true" aria-label="Recolher menu" title="Recolher menu"><span data-icon="panel"></span></button>
-      <strong class="phone-brand">Flow</strong><div class="crumb"><span>Meu espaço</span><span class="separator"><span data-icon="arrow"></span></span><strong id="crumb"></strong></div>
+      <strong class="phone-brand"><img class="flow-mark" src="assets/img/flow-dino.svg" width="27" height="27" alt="Flow"><span aria-hidden="true">Flow</span></strong><div class="crumb"><span>Meu espaço</span><span class="separator"><span data-icon="arrow"></span></span><strong id="crumb"></strong></div>
     </div>
     <div class="top-actions">
       <button type="button" id="saveDetails" aria-haspopup="dialog" aria-controls="syncDialog" title="Ver sincronização"><span class="save-state" id="saveStatus" role="status" aria-atomic="true"></span></button>
-      <button type="button" id="openSettings" aria-haspopup="dialog" aria-controls="settingsDialog"><span data-icon="sliders"></span>Configurações</button>
+      <button type="button" id="openSettings" aria-label="Configurações" title="Configurações" aria-haspopup="dialog" aria-controls="settingsDialog"><span data-icon="settings"></span><span>Configurações</span></button>
     </div>
   </header>
   <section class="hero">
@@ -267,6 +263,20 @@
     <h2 id="settingsHeading">Configurações</h2>
     <button type="button" class="icon" data-close="settingsDialog" aria-label="Fechar"><span data-icon="close"></span></button>
   </div>
+    <div id="settingsContent">
+      <div class="theme-options" role="group" aria-label="Tema">
+        <button type="button" data-theme="light"><span data-icon="sun"></span>Claro</button>
+        <button type="button" data-theme="dark"><span data-icon="moon"></span>Escuro</button>
+      </div>
+      <div class="palette-title"><span id="accentLabel">Cor do app</span><strong id="accentName"></strong></div>
+      <div class="swatches" id="accentPalette" role="group" aria-labelledby="accentLabel"></div>
+      <button type="button" id="motionToggle" role="switch" aria-checked="true" title="Ativar ou pausar todas as animações"><span data-icon="sparkles"></span>Animações<span class="ios-switch" aria-hidden="true"></span></button>
+      <div class="data-actions">
+        <button type="button" id="syncButton"><span data-icon="saved"></span>Sincronizar<span id="syncBadge" aria-hidden="true"></span></button>
+        <button type="button" id="exportBtn"><span data-icon="download"></span>Exportar backup</button>
+        <button type="button" id="importBtn"><span data-icon="upload"></span>Importar backup</button>
+      </div>
+    </div>
 </dialog>
 <dialog id="syncDialog" class="modal" aria-labelledby="syncHeading">
   <form id="syncForm" autocomplete="off">
@@ -296,15 +306,16 @@
   </form>
 </dialog>
 <script src="assets/js/motion.js?v=compact-1"></script>
-<script src="assets/js/ui.js?v=settings-1"></script>
+<script src="assets/js/ui.js?v=dino-1"></script>
 <script src="assets/js/priority-icons.js?v=settings-1"></script>
 <script src="assets/js/senha.js?v=compact-1"></script>
-<script src="assets/js/appearance.js?v=settings-1"></script>
+<script src="assets/js/appearance.js?v=dino-1"></script>
 <script src="assets/js/app.js?v=settings-1"></script>
 <script src="assets/js/workspace.js?v=compact-1"></script>
 <script src="assets/js/prioridades.js?v=settings-1"></script>
 <script src="assets/js/device.js?v=compact-1"></script>
 <script src="assets/js/sync.js?v=compact-1"></script>
 <script src="assets/js/mobile.js?v=compact-1"></script>
+<script src="assets/js/focus.js?v=dino-1"></script>
 </body>
 </html>

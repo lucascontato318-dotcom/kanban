@@ -1,0 +1,24 @@
+/* The focus controls belong to the sidebar. The time stays visible in the tab. */
+.focus-card{margin-top:auto;position:relative;border-top:1px solid var(--line);padding:10px 6px 6px}
+.focus-modes,.focus-row{display:flex;align-items:center}
+.focus-modes{gap:5px}
+.focus-modes button{position:relative;background:none;border:0;border-radius:9px;color:var(--muted);padding:6px 10px;font-size:.82rem;line-height:1.4;font-weight:550}
+.focus-modes button[aria-pressed=true]{background:var(--soft);color:var(--accent)}
+.focus-modes button:hover{color:var(--accent)}
+.focus-row{gap:5px;padding:9px 0 12px}
+#focusTime{font-size:clamp(1.76rem,2.15vw,2.2rem);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.055em;margin-right:auto}
+.focus-row button{width:36px;height:36px;padding:0;flex:none;border:0;border-radius:50%}
+#focusReset{color:var(--muted);background:transparent}
+#focusReset:enabled:hover{color:var(--accent);background:var(--soft)}
+#focusReset:disabled{opacity:.45}
+#focusStart .svg-icon{width:19px;height:19px}
+.focus-track{display:block;background:var(--line);height:4px;border-radius:8px;overflow:hidden}
+#focusLevel{display:block;height:100%;background:var(--accent);border-radius:inherit;transform-origin:left;transition:transform .25s ease-out}
+.focus-card:not(.running) #focusLevel{opacity:.42}
+@media(max-width:900px){
+ .focus-card{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ #focusTime{font-size:2.1rem}
+ .focus-row button{width:42px;height:42px}
+ .focus-modes button{min-height:39px;padding-inline:14px}
+}
+.dark .flow-mark{filter:drop-shadow(0 0 1.2px #b2cdff90)}

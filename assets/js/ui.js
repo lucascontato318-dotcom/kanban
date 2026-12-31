@@ -1,6 +1,8 @@
 'use strict';
 
 const iconPaths = {
+  playTimer:'<path d="M7 4.7q0-1.6 1.5-.8l12 7.2q1.4.9 0 1.8l-12 7.2q-1.5.8-1.5-.8z" fill="currentColor" stroke="none"/>',
+  pauseTimer:'<path d="M8 5v14m8-14v14" stroke-width="4" stroke-linecap="round"/>',
   lock:'<rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2"/>',
   unlocked:'<rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0M12 14.5v2"/>',
   sliders:'<path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',

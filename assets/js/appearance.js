@@ -67,7 +67,6 @@ const appearance=(()=>{
   }
   function markColumn(){mark(column,picker.value.toLowerCase());}
   const panel=document.getElementById('settingsContent');
-  const sidebar=document.getElementById('sideSettings');
   const dialog=document.getElementById('settingsDialog');
   const themes=panel.querySelectorAll('[data-theme]');
   for(const button of themes)button.onclick=()=>{
@@ -76,15 +75,10 @@ const appearance=(()=>{
     commit();
   };
 
-  // Both entry points use the same controls, including the live sync badge.
   document.getElementById('openSettings').onclick=()=>{
     document.getElementById('sidebar').classList.remove('open');
-    dialog.append(panel);
     dialog.showModal();
   };
-  dialog.addEventListener('close',()=>{
-    if(!dialog.open)sidebar.append(panel);
-  });
   dialog.addEventListener('click',event=>{
     if(event.target===dialog){
       const rect=dialog.getBoundingClientRect();

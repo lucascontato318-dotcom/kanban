@@ -4,7 +4,7 @@ Organize projetos em colunas, acompanhe prazos e alterne entre quadro e lista. C
 
 ## Usar no computador
 
-Abra **Configurações** no topo ou na lateral do quadro. O painel reúne tema, cores, animações, sincronização e as opções para exportar e importar backups. Clique na nuvem para consultar a sincronização. Para mudar a cor de uma coluna, clique nos três pontos ao lado do nome dela.
+Abra **Configurações** no topo do quadro. O painel reúne tema, cores, animações, sincronização e as opções para exportar e importar backups. Clique na nuvem para consultar a sincronização. Para mudar a cor de uma coluna, clique nos três pontos ao lado do nome dela.
 
 ## Usar no celular
 
@@ -12,7 +12,13 @@ Toque no nome de uma etapa ou deslize o quadro para os lados. O botão **Nova ta
 
 Para mover um cartão, segure-o até ele se levantar. Leve-o até a borda direita ou esquerda e mantenha o dedo ali para percorrer as colunas. Quando o nome da etapa desejada aparecer no cartão, solte. Você também pode abrir a tarefa e mudar o campo **Status** pelo formulário.
 
-No celular, toque nos três pontos ao lado das etapas para editar a coluna visível. No menu lateral, em **Configurações → Cor do app**, escolha azul, rosa, roxo, verde ou vermelho. A escolha vale para os temas claro e escuro.
+No celular, toque nos três pontos ao lado das etapas para editar a coluna visível. Na engrenagem do topo, em **Configurações → Cor do app**, escolha azul, rosa, roxo, verde ou vermelho. A escolha vale para os temas claro e escuro.
+
+## Temporizador de foco
+
+No rodapé do menu lateral, escolha **Foco** (25 minutos) ou **Pausa** (5 minutos). O botão de reprodução inicia ou pausa a contagem. A seta circular volta ao início. Trocar de modo também reinicia o tempo.
+
+A aba do navegador mostra o tempo restante. A contagem continua ao recarregar a mesma aba e fica fora dos backups e da sincronização.
 
 ## Onde estão meus dados?
 

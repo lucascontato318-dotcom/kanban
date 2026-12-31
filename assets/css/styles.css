@@ -28,17 +28,15 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .side{display:flex;flex-direction:column;gap:32px;background:var(--sidebar);border-right:1px solid var(--line);padding:0 15px 22px;position:sticky;top:0;height:100dvh;overflow:auto;scrollbar-width:thin;z-index:10}
 .brand{display:flex;align-items:center;gap:11px;padding:22px 10px 7px;font-size:1.75rem;font-weight:730;letter-spacing:-1.1px}
 .section-label{font-size:.75rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:1.15px;margin:0 12px 10px}
-.nav,.side-bottom{display:flex;flex-direction:column;gap:4px}
-.nav button,.side-bottom button,.sidebar-add{justify-content:flex-start;gap:11px;background:transparent;color:var(--secondary);border:0;min-height:43px;font-weight:500;text-align:left;width:100%;padding:11px 12px}
-.nav button:hover:not(:disabled),.sidebar-add:hover:not(:disabled),.side-bottom button:hover:not(:disabled){background:var(--soft)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button,.sidebar-add{justify-content:flex-start;gap:11px;background:transparent;color:var(--secondary);border:0;min-height:43px;font-weight:500;text-align:left;width:100%;padding:11px 12px}
+.nav button:hover:not(:disabled),.sidebar-add:hover:not(:disabled){background:var(--soft)}
 .nav button.active{background:var(--soft);color:var(--accent);font-weight:650}
 .nav-label{display:flex;align-items:center;gap:11px;min-width:0}
 .nav-label span,.crumb strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-count{font-size:.8125rem;margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
 .nav button.active .nav-count{color:inherit}
 .sidebar-add{color:var(--muted);margin-top:4px}
-.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;gap:1px}
-.side-bottom button{min-height:40px}
 .main{min-width:0;padding:0 var(--gutter) 30px}
 .top,.top-leading,.top-actions,.crumb,.save-state{display:flex;align-items:center;min-width:0}
 .top{justify-content:space-between;height:72px;gap:16px}
