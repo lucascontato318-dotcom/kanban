@@ -66,35 +66,42 @@ const appearance=(()=>{
     for(const btn of group.children)btn.setAttribute('aria-pressed',String(btn.dataset.tone===selected));
   }
   function markColumn(){mark(column,picker.value.toLowerCase());}
-  const desktop=document.getElementById('desktopAppearance');
-  const desktopPalette=document.getElementById('desktopPalette');
-  const themes=desktop.querySelectorAll('[data-theme]');
-  function setTheme(theme){
-    if(state.theme===theme)return;
-    state.theme=theme;
+  const panel=document.getElementById('settingsContent');
+  const sidebar=document.getElementById('sideSettings');
+  const dialog=document.getElementById('settingsDialog');
+  const themes=panel.querySelectorAll('[data-theme]');
+  for(const button of themes)button.onclick=()=>{
+    if(state.theme===button.dataset.theme)return;
+    state.theme=button.dataset.theme;
     commit();
-  }
-  for(const button of themes)button.onclick=()=>setTheme(button.dataset.theme);
-  document.getElementById('themeBtn').onclick=()=>setTheme(state.theme==='dark'?'light':'dark');
-  function dismiss(event){
-    if(desktop.open&&!desktop.contains(event.target))desktop.open=false;
-  }
-  document.addEventListener('click',dismiss);
-  document.addEventListener('focusin',dismiss);
-  desktop.addEventListener('keydown',event=>{
-    if(event.key==='Escape'){
-      desktop.open=false;
-      desktop.querySelector('summary').focus();
+  };
+
+  // Both entry points use the same controls, including the live sync badge.
+  document.getElementById('openSettings').onclick=()=>{
+    document.getElementById('sidebar').classList.remove('open');
+    dialog.append(panel);
+    dialog.showModal();
+  };
+  dialog.addEventListener('close',()=>{
+    if(!dialog.open)sidebar.append(panel);
+  });
+  dialog.addEventListener('click',event=>{
+    if(event.target===dialog){
+      const rect=dialog.getBoundingClientRect();
+      if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();
     }
   });
-  matchMedia('(min-width:736px)').addEventListener('change',()=>{desktop.open=false;});
+  panel.addEventListener('click',event=>{
+    if(!event.target.closest('.data-actions button'))return;
+    if(dialog.open)dialog.close();
+    document.getElementById('sidebar').classList.remove('open');
+  },true);
   function setAccent(id){
     if((state.accent||'blue')===id)return;
     state.accent=id;
     commit();
   }
   populate(palette,colors,setAccent);
-  populate(desktopPalette,colors,setAccent);
   const extras=[['gold','Âmbar','#d18b19'],['gray','Cinza','#778397']];
   populate(column,colors.concat(extras).map(([,name,c])=>[c,name,c]),tone=>{
     picker.value=tone;
@@ -106,7 +113,6 @@ const appearance=(()=>{
     render(){
       const [id,label,base,light]=colors.find(c=>c[0]===state.accent)||colors[0];
       mark(palette,id);
-      mark(desktopPalette,id);
       document.getElementById('accentName').textContent=label;
       for(const button of themes){
         button.setAttribute('aria-pressed',String(button.dataset.theme===(state.theme==='dark'?'dark':'light')));

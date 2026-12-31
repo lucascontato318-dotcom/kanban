@@ -29,7 +29,6 @@ button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--action) 8
 @keyframes confirm-save{0%{transform:scale(.55)}50%{transform:scale(1.2)}}
 @keyframes trace-save{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
 @keyframes confirm-label{from{opacity:.1;transform:translateY(3px)}}
-.color-options{padding:9px 6px 2px;border-top:1px solid var(--line);margin-top:3px;font-size:.78rem;color:var(--secondary)}
 .swatches{display:flex;align-items:center;justify-content:space-between;gap:0}
 .swatches button{
   display:grid;place-content:center;place-items:center;grid-template-columns:1fr;min-height:40px;min-width:0;flex:1;
@@ -42,33 +41,60 @@ button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--action) 8
 .swatches button:hover:before{transform:scale(1.1)}
 #columnPalette{max-width:320px;margin:0 0 6px}
 #colColor{height:34px;cursor:pointer;padding:3px}
-.stage-row,.phone-brand,#desktopAppearance{display:none}
-.side-bottom .swatches button:hover .svg-icon{transform:translate(-50%,-50%)}
+.stage-row,.phone-brand,#openSettings{display:none}
+#sideSettings{display:block;flex:none;padding:5px 7px;border-radius:17px}
+#sideSettings summary{
+ display:flex;gap:9px;align-items:center;padding:9px 8px;cursor:pointer;list-style:none;
+ font-size:.88rem;letter-spacing:-.015em;color:var(--ink);font-weight:640;border-radius:10px
+}
+#sideSettings summary:hover{background:var(--soft)}
+#sideSettings summary::-webkit-details-marker{display:none}
+#sideSettings summary svg:last-child{width:14px;margin-left:auto;transition:transform .18s}
+#sideSettings[open] summary svg:last-child{transform:rotate(90deg)}
+#settingsContent{padding:4px 0 0;animation:confirm-label .2s ease-out}
+#settingsContent .theme-options{display:flex;gap:3px;background:color-mix(in srgb,var(--line) 56%,transparent);padding:3px;border-radius:11px}
+#settingsContent .theme-options button{
+ flex:1;min-width:0;min-height:32px;justify-content:center;padding:5px 3px;gap:6px;
+ font-size:.82rem;border:none;border-radius:9px;background:none;color:var(--secondary)
+}
+#settingsContent .theme-options [aria-pressed=true]{background:var(--panel);box-shadow:0 1px 5px #08162921;color:var(--accent)}
+#settingsContent .theme-options svg{color:inherit;width:16px;height:16px}
+.palette-title{display:flex;justify-content:space-between;align-items:center;margin:12px 8px 2px;font-size:.8rem;color:var(--secondary);font-weight:550}
+#accentName{color:var(--accent);font-size:.78rem}
+#settingsContent .swatches button{padding:0;min-height:38px}
+#settingsContent .swatches button:hover .svg-icon{transform:translate(-50%,-50%)}
+#settingsContent .data-actions{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+#settingsContent :is(#motionToggle,.data-actions button){
+ display:flex;width:100%;align-items:center;justify-content:flex-start;gap:9px;
+ font-size:.85rem;min-height:37px;font-weight:520;text-align:left;
+ background:none;border:0;color:var(--secondary);padding:7px 8px;border-radius:10px
+}
+#settingsContent :is(#motionToggle,.data-actions button):hover{background:var(--soft);color:var(--ink)}
+#settingsContent :is(#motionToggle,.data-actions button) svg,#openSettings svg{color:var(--accent);width:17px;height:17px}
+#settingsDialog{
+ position:fixed;inset:54px var(--gutter) auto auto;margin:0;padding:16px;width:310px;
+ max-height:calc(100dvh - 68px);overflow:auto;border-radius:20px;background:var(--panel);
+ box-shadow:0 10px 46px #071d401f,0 1px 4px #071d4012
+}
+#settingsDialog::backdrop{background:#16254018;backdrop-filter:blur(2px)}
+#settingsDialog .modal-head{margin-bottom:9px;padding-left:3px}
+#settingsHeading{font-size:1.12rem;letter-spacing:-.025em}
+#settingsDialog .data-actions button,#settingsDialog #motionToggle{min-height:41px}
+@media(max-width:900px){
+ #sideSettings{margin-bottom:env(safe-area-inset-bottom)}
+ #sideSettings #settingsContent button{min-height:42px}
+}
+@media(max-width:735px){
+ #settingsDialog{inset:auto 0 0;width:100%;border-radius:22px 22px 0 0;padding:24px 18px max(16px,env(safe-area-inset-bottom))}
+}
 @media(min-width:736px){
- #desktopAppearance{display:block;position:relative;z-index:40}
- #desktopAppearance summary{
-   cursor:pointer;display:flex;align-items:center;gap:7px;list-style:none;font-size:.84rem;
+ #openSettings{
+   display:flex;align-items:center;gap:7px;font-size:.84rem;
    color:var(--secondary);font-weight:550;border:1px solid var(--line);background:var(--surface);
-   border-radius:11px;padding:8px 12px;user-select:none
+   border-radius:11px;padding:8px 12px
  }
- #desktopAppearance summary::-webkit-details-marker{display:none}
- #desktopAppearance summary svg,.main .view-switch .active{color:var(--accent)}
- #desktopAppearance summary:hover,#desktopAppearance[open] summary{background:var(--soft);color:var(--accent)}
- #desktopAppearance summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
- .appearance-panel{
-   position:absolute;top:calc(100% + 8px);right:0;width:272px;padding:14px;
-   background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;
-   box-shadow:0 8px 36px #08162924,0 1px 5px #0816290d;
-   max-height:calc(100dvh - 70px);overflow:auto;animation:confirm-label .18s ease-out
- }
- .theme-options{display:flex;background:var(--bg);padding:3px;border-radius:12px}
- .theme-options button{flex:1;min-height:35px;font-size:.85rem;border:none;border-radius:9px;background:none;color:var(--secondary)}
- .theme-options [aria-pressed=true]{background:var(--panel);box-shadow:0 1px 5px #08162921;color:var(--accent)}
- .palette-title{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 6px;font-size:.84rem;font-weight:550}
- #accentName{color:var(--accent);font-size:.8rem}
- #desktopMotion{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:13px 4px 1px;gap:8px;margin-top:9px;font-size:.85rem}
- #desktopMotion .ios-switch{margin-left:auto}
- #desktopMotion svg{color:var(--accent)}
+ #openSettings:hover,.main .view-switch .active{color:var(--accent)}
+ #openSettings:hover{background:var(--soft)}
  #saveDetails{min-height:34px;padding-inline:8px;border-radius:10px}
  #saveDetails:hover{background:var(--soft)}
  #saveStatus[data-state=ok]{color:var(--success)}
@@ -81,10 +107,11 @@ button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--action) 8
  .main #stats #percentage{color:var(--accent)}
  .main .listview tr[data-task]:hover td{background:var(--soft)}
  @media(max-height:850px){
-   .side{gap:15px;padding-bottom:12px}
+   .side{gap:11px;padding-bottom:12px}
+   .side .nav{gap:2px}
    .side .brand{padding-top:12px;padding-bottom:2px}
-   .side .sky-trip{min-height:0;flex-basis:90px}
-   .side .nav button,.side .sidebar-add,.side .side-bottom>button{min-height:36px;padding-block:6px}
+   .side .sky-trip{min-height:44px;flex-basis:90px}
+   .side .nav button,.side .sidebar-add{min-height:34px;padding-block:6px}
    .side .section-label{margin-bottom:5px}
  }
 
@@ -184,9 +211,11 @@ button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--action) 8
  .column .add{margin:4px 0 0;font-size:.85rem;color:var(--accent);min-height:43px}
  .board-bottom{margin-top:9px}
  .board-bottom button{font-size:.81rem;min-height:42px}
- .side.open{gap:12px}
- .side .nav button,.side .side-bottom button{min-height:40px}
- .side .side-bottom{border-radius:15px}
+ .side.open{gap:9px}
+ .side.open .brand{padding-top:14px}
+ .side.open .section-label{margin-bottom:5px}
+ .side.open .nav button,.side.open .sidebar-add{min-height:40px;padding-block:7px}
+ .side.open .nav{gap:2px}
  .side.open .sky-trip{flex:1 1 90px;min-height:48px}
  .modal .field{min-width:0}
  .modal input:not([type=checkbox]),.modal select,.modal textarea,#filterPane select{font-size:16px}

@@ -4,7 +4,7 @@ Organize projetos em colunas, acompanhe prazos e alterne entre quadro e lista. C
 
 ## Usar no computador
 
-Abra **Aparência** no topo do quadro para trocar o tema, escolher a cor do app ou pausar as animações, mesmo com o menu lateral recolhido. Clique na nuvem para consultar a sincronização. Para mudar a cor de uma coluna, clique nos três pontos ao lado do nome dela.
+Abra **Configurações** no topo ou na lateral do quadro. O painel reúne tema, cores, animações, sincronização e as opções para exportar e importar backups. Clique na nuvem para consultar a sincronização. Para mudar a cor de uma coluna, clique nos três pontos ao lado do nome dela.
 
 ## Usar no celular
 
@@ -12,7 +12,7 @@ Toque no nome de uma etapa ou deslize o quadro para os lados. O botão **Nova ta
 
 Para mover um cartão, segure-o até ele se levantar. Leve-o até a borda direita ou esquerda e mantenha o dedo ali para percorrer as colunas. Quando o nome da etapa desejada aparecer no cartão, solte. Você também pode abrir a tarefa e mudar o campo **Status** pelo formulário.
 
-No celular, toque nos três pontos ao lado das etapas para editar a coluna visível. No menu lateral, em **Cor do app**, escolha azul, rosa, roxo, verde ou vermelho. A escolha vale para os temas claro e escuro.
+No celular, toque nos três pontos ao lado das etapas para editar a coluna visível. No menu lateral, em **Configurações → Cor do app**, escolha azul, rosa, roxo, verde ou vermelho. A escolha vale para os temas claro e escuro.
 
 ## Onde estão meus dados?
 
