@@ -100,12 +100,6 @@ button.icon{border-radius:50%}
 .side{background:color-mix(in srgb,var(--sidebar) 85%,transparent);backdrop-filter:blur(30px) saturate(1.25);border-right:1px solid var(--line);gap:clamp(18px,3vh,34px);padding-bottom:max(17px,env(safe-area-inset-bottom))}
 .side>*:not(.sky-trip){flex:none}
 .brand{padding-top:18px;letter-spacing:-1.3px;font-weight:730}
-.logo{background:linear-gradient(150deg,#68caff -15%,#1484ff 48%,#1550d2);border-radius:11px;box-shadow:inset 0 1px 2px #ffffff80,0 4px 10px #1769eb25}
-.logo i{box-shadow:0 1px 2px #2774ce5c;transform-origin:50% 0}
-.brand:hover .logo i{animation:logo-pop .72s var(--bounce)}
-.brand:hover .logo i:nth-child(2){animation-delay:.09s}
-.brand:hover .logo i:last-child{animation-delay:.18s}
-@keyframes logo-pop{40%{transform:scaleY(.48)}75%{transform:scaleY(1.1)}}
 .section-label{font-size:.75rem;letter-spacing:.08em;font-weight:620;margin:0 12px 8px}
 .nav button,.sidebar-add,.side-bottom button{border-radius:14px;min-height:42px}
 .nav button.active{background:linear-gradient(120deg,var(--soft),color-mix(in srgb,var(--soft) 73%,var(--panel)));box-shadow:inset 0 0 0 1px #538cff0e}
@@ -271,4 +265,5 @@ button.icon{border-radius:50%}
 .dino-tone-0 svg,.dino-tone-2 svg{transform:scaleX(-1)}
 .dino-tone-3 [fill="#ffa348"]{fill:#ffcb62}
 @media(max-width:460px){.horizon{right:calc((100% - 730px)*.082)}.hero-title{gap:8px}.hero-copy{max-width:86%}}
-
+.flow-mark{flex:none;filter:drop-shadow(0 2px 3px #1645c022);transition:transform .35s var(--bounce)}
+.brand:hover .flow-mark{transform:rotate(-6deg) scale(1.06)}

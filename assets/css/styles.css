@@ -27,8 +27,6 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100dvh}
 .side{display:flex;flex-direction:column;gap:32px;background:var(--sidebar);border-right:1px solid var(--line);padding:0 15px 22px;position:sticky;top:0;height:100dvh;overflow:auto;scrollbar-width:thin;z-index:10}
 .brand{display:flex;align-items:center;gap:11px;padding:22px 10px 7px;font-size:1.75rem;font-weight:730;letter-spacing:-1.1px}
-.logo{display:flex;gap:4px;align-items:flex-start;justify-content:center;padding-top:8px;width:36px;height:36px;border-radius:11px;background:linear-gradient(150deg,#438eff,#0958dc);box-shadow:0 3px 8px #1769eb24,inset 0 1px 1px #ffffff55}
-.logo i{height:14px;width:4px;border-radius:4px;background:white}.logo i:nth-child(2){height:21px}.logo i:last-child{height:17px}
 .section-label{font-size:.75rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:1.15px;margin:0 12px 10px}
 .nav,.side-bottom{display:flex;flex-direction:column;gap:4px}
 .nav button,.side-bottom button,.sidebar-add{justify-content:flex-start;gap:11px;background:transparent;color:var(--secondary);border:0;min-height:43px;font-weight:500;text-align:left;width:100%;padding:11px 12px}

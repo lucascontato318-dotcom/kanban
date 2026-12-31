@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 28 144 144" width="144" height="144" role="img" aria-label="Flow">
+  <title>Flow</title>
+  <g stroke="#00143c" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#238afe" d="M57 96V62a8.9 8.9 0 0 1 17.8 0v22M74.8 81V42a8.55 8.55 0 0 1 17.1 0v31M91.9 72V54a8.85 8.85 0 0 1 17.7 0v19"/>
+    <path fill="#2cf0c3" d="M59.5 162c3.9-12 9.3-22.7 3.4-32.2C43.5 98.3 64.5 69 96.5 69c18 0 29 7.7 36.3 18.2 14-1 24.2 9.4 24.2 22.2 0 19.7-17.1 30.9-38.8 32.8-9.8 1-5.3 13.2-5.3 20.7-16.5 6-37.1 5.3-53.4-.9Z"/>
+    <path fill="none" stroke-width="4.5" d="M115.4 117.7c6.9 9.6 22.8 12.6 30.3 2"/>
+  </g>
+  <circle cx="105.4" cy="97.3" r="12.2" fill="#00143c"/>
+  <circle cx="109.9" cy="92.9" r="3.8" fill="#fff"/>
+  <circle cx="144.5" cy="101.1" r="2.7" fill="#00143c"/>
+</svg>

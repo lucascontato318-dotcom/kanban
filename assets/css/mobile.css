@@ -5,7 +5,7 @@ body{
   accent-color:var(--action);
 }
 body.dark{--soft:color-mix(in srgb,var(--accent) 16%,var(--panel))}
-button.primary,.brand .logo{background:var(--action);box-shadow:none;border:0}
+button.primary{background:var(--action);box-shadow:none;border:0}
 button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--action) 89%,black);box-shadow:none}
 #stats .meter-fill{background:var(--accent);box-shadow:none}
 #stats.complete .meter-fill{background:var(--success)}
